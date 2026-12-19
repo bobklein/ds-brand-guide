@@ -101,6 +101,7 @@
     <a href="#method-illustrations" class="toc-link">17. METHOD Illustrations</a>
 
     <div class="toc-part">Part 4 — Site Design</div>
+    <a href="docs/web-design-system/" class="toc-link">Website design system (generated)</a>
     <a href="#page-architecture" class="toc-link">18. Page Architecture</a>
     <a href="#components" class="toc-link">19. Component Library</a>
     <a href="#cta-architecture" class="toc-link">20. CTA Architecture</a>
@@ -1171,13 +1172,13 @@
       </div>
 
       <h3 class="text-xl font-bold mb-4">Color Pairing Rules</h3>
+      <p class="text-gray-600 text-sm mb-4 max-w-3xl"><strong>Website:</strong> use the light and dark themes and the AA neutrals in the <a href="docs/web-design-system/#palette" class="text-dsBlue font-medium hover:underline">website design system</a>. On dark grounds labels and text links are dsTeal (decision 7); there are no charcoal (#333333) bands. The table below is for other media.</p>
       <div class="overflow-x-auto mb-8">
         <table class="bg-white rounded-xl overflow-hidden">
           <thead class="bg-gray-50"><tr><th>Background</th><th>Text</th><th>Buttons</th><th>Links</th></tr></thead>
           <tbody>
             <tr><td>White / dsGray</td><td>dsBlack headings, gray-600 body</td><td>bg-dsBlue text-white</td><td>text-dsBlue</td></tr>
             <tr><td>dsBlack (#050505)</td><td>White headings, gray-500 body</td><td>bg-dsBlue text-white</td><td>text-white</td></tr>
-            <tr><td>#333333 (dark sections)</td><td>White headings, gray-300 body</td><td>bg-white text-dsBlack</td><td>text-white</td></tr>
             <tr><td>dsBlue (#304FFF)</td><td>White text</td><td>bg-white text-dsBlue</td><td>text-white underline</td></tr>
             <tr><td>dsTeal (#26D9C4)</td><td>dsBlack text</td><td>bg-dsBlack text-white</td><td>text-dsBlack underline</td></tr>
             <tr><td>dsLime (#D1F259)</td><td>dsBlack text</td><td>bg-dsBlack text-white</td><td>text-dsBlack underline</td></tr>
@@ -1220,14 +1221,14 @@
             <p class="text-3xl font-extrabold" style="letter-spacing:-0.02em">Display (800, -0.02em)</p>
             <p class="text-xl font-bold" style="letter-spacing:-0.02em">Section Heading (700)</p>
             <p class="text-lg">Body text (400, 18px, line-height 1.6)</p>
-            <p class="text-xs font-medium text-dsBlue uppercase tracking-wider">Label (500, uppercase)</p>
+            <p class="text-sm font-semibold text-dsBlue">Label (600, sentence case)</p>
           </div>
           <p class="text-gray-400 text-xs mt-4">Note: RM Pro was the 2019 font. Inter replaced it for the current web presence.</p>
         </div>
         <div class="guide-card bg-white">
           <p class="text-xs text-dsBlue font-medium uppercase tracking-wider mb-3">Monospace</p>
           <p class="text-4xl font-bold font-mono mb-2">Roboto Mono</p>
-          <p class="text-gray-500 text-base mb-4">Weights 400–500. Code, technical labels, metadata.</p>
+          <p class="text-gray-500 text-base mb-4">Weights 400–500. Code, technical labels, metadata. On the website: code only, never labels or step numbers.</p>
           <div class="space-y-3 font-mono">
             <p class="text-base font-medium">Technical label (500)</p>
             <p class="text-sm">Code inline (400)</p>
@@ -1300,20 +1301,7 @@
       </div>
 
       <h3 class="text-xl font-bold mb-6">Type Scale</h3>
-      <div class="overflow-x-auto">
-        <table class="bg-white rounded-xl overflow-hidden">
-          <thead class="bg-gray-50"><tr><th>Element</th><th>Size</th><th>Weight</th><th>Tracking</th><th>Line Height</th></tr></thead>
-          <tbody>
-            <tr><td>h1</td><td>3.5rem (56px)</td><td>800</td><td>-0.02em</td><td>1.1</td></tr>
-            <tr><td>h2</td><td>2.5rem (40px)</td><td>700</td><td>-0.02em</td><td>1.2</td></tr>
-            <tr><td>h3</td><td>1.5rem (24px)</td><td>600</td><td>-0.02em</td><td>1.3</td></tr>
-            <tr><td>h4</td><td>1.25rem (20px)</td><td>600</td><td>-0.02em</td><td>1.4</td></tr>
-            <tr><td>Body</td><td>1.125rem (18px)</td><td>400</td><td>normal</td><td>1.6</td></tr>
-            <tr><td>Label/pill</td><td>0.75rem (12px)</td><td>500</td><td>0.05em</td><td>1.5</td></tr>
-            <tr><td>Small/caption</td><td>0.875rem (14px)</td><td>400</td><td>normal</td><td>1.5</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="text-gray-600 max-w-3xl">The website type scale (display, hero, h2, h3, lead, body, small, label, stat, with phone and desktop sizes) is in the <a href="docs/web-design-system/#type" class="text-dsBlue font-medium hover:underline">website design system</a>. Body text is never under 16px on phones and nothing is under 13px. Presentations, email and print keep their own scales in their sections below.</p>
     </div>
   </section>
 
@@ -1576,6 +1564,12 @@
       <p class="section-label">Part 3 — Imagery &amp; Content Creation</p>
       <h2 class="text-3xl md:text-4xl font-bold mb-4">14. Imagery Standards</h2>
       <p class="text-xl text-gray-600 mb-8 max-w-2xl">Every image on the site must earn its place. Images are not decoration — they are visual evidence.</p>
+      <div class="bg-white rounded-xl border-2 border-dsBlue p-6 mb-10">
+        <p class="font-bold text-dsBlack mb-2">Website imagery by section</p>
+        <p class="text-gray-600 text-sm mb-3">Each main section of the website keeps its own image style: the Scientist on the homepage only, ink illustrations on the verticals, engraved diagrams on the method pages, blueprint sketches on services, real product UI on case studies, and image-generation.md heroes for new blog posts. Be very careful changing current imagery (decision 9).</p>
+        <div class="flex flex-wrap gap-y-2"><a href="docs/web-design-system/#imagery-by-section" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Imagery by section &rarr;</a></div>
+      </div>
+
 
       <div class="grid md:grid-cols-3 gap-6 mb-12">
         <div class="guide-card"><h4 class="font-bold text-lg mb-2">Executive Tone</h4><p class="text-gray-600 text-base">Calm, deliberate, structured, professional. If it feels flashy or dramatic — it fails.</p></div>
@@ -1728,8 +1722,8 @@ pngquant --quality=80-95 --speed 1 --force --output output.png input.png</code><
         </div>
         <div class="guide-card">
           <h4 class="font-bold mb-2">Device Mockups / Screenshots</h4>
-          <p class="text-gray-600 text-sm mb-2">Preferred for case study and service page heroes. Show the actual product we built — not AI-generated illustrations.</p>
-          <p class="text-xs text-gray-400">Use for: case study heroes, service page heroes, product demos</p>
+          <p class="text-gray-600 text-sm mb-2">Preferred for case study heroes. Show the actual product we built, not AI-generated illustrations. Service page heroes keep their blueprint-sketch style (imagery by section).</p>
+          <p class="text-xs text-gray-400">Use for: case study heroes, product demos</p>
         </div>
       </div>
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm text-amber-800 mb-12">
@@ -2212,44 +2206,13 @@ Style: Clean lines, no gradients, no 3D effects, no neon, executive tone.
     <div class="max-w-screen-xl mx-auto">
       <p class="text-xs font-medium text-dsBlue uppercase tracking-wider mb-4">Part 4: Site Design System</p>
       <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6" style="letter-spacing:-0.02em">Page Architecture</h2>
-      <p class="text-gray-600 text-lg mb-10 max-w-3xl">Every page follows the same structural pattern. The gold standard reference is <code class="bg-white px-2 py-0.5 rounded text-sm font-mono">healthcare/index.html</code>.</p>
-
-      <h3 class="text-xl font-bold mb-4">Standard Body Structure</h3>
-      <pre class="bg-white rounded-xl p-6 text-sm font-mono text-gray-700 overflow-x-auto mb-10 border border-gray-200"><code>&lt;body class="bg-white text-dsBlack antialiased"&gt;
-  &lt;div id="ds-nav-slot"&gt;&lt;/div&gt;
-
-  &lt;header class="pt-32 pb-16 px-6"&gt;...&lt;/header&gt;
-
-  &lt;section class="py-20 px-6 bg-dsGray"&gt;
-    &lt;div class="max-w-screen-xl mx-auto"&gt;...&lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;section class="py-20 px-6"&gt;              &lt;!-- white --&gt;
-    &lt;div class="max-w-screen-xl mx-auto"&gt;...&lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;section class="py-20 px-6 bg-dsGray"&gt;    &lt;!-- gray --&gt;
-    &lt;div class="max-w-screen-xl mx-auto"&gt;...&lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;div id="ds-footer-slot"&gt;&lt;/div&gt;
-&lt;/body&gt;</code></pre>
-
-      <h3 class="text-xl font-bold mb-4">Section Pattern</h3>
-      <div class="grid md:grid-cols-3 gap-6 mb-10">
-        <div class="bg-white rounded-xl border border-gray-200 p-6">
-          <h4 class="font-bold mb-2">Alternating Backgrounds</h4>
-          <p class="text-gray-600 text-sm"><code class="bg-gray-50 px-1 rounded text-xs font-mono">bg-white</code> and <code class="bg-gray-50 px-1 rounded text-xs font-mono">bg-dsGray</code> alternate. Special sections (dsBlue, dsBlack, dsTeal, dsLime backgrounds) are skipped in the alternation count.</p>
-        </div>
-        <div class="bg-white rounded-xl border border-gray-200 p-6">
-          <h4 class="font-bold mb-2">Content Constraint</h4>
-          <p class="text-gray-600 text-sm"><code class="bg-gray-50 px-1 rounded text-xs font-mono">max-w-screen-xl mx-auto</code> (1280px max). Backgrounds extend edge-to-edge; content is centered.</p>
-        </div>
-        <div class="bg-white rounded-xl border border-gray-200 p-6">
-          <h4 class="font-bold mb-2">Spacing</h4>
-          <p class="text-gray-600 text-sm"><code class="bg-gray-50 px-1 rounded text-xs font-mono">py-20 px-6</code> on sections (80px vertical, 24px horizontal padding).</p>
-        </div>
+      <p class="text-gray-600 text-lg mb-6 max-w-3xl">The website design system lives in the site repo and is copied into this guide, never written by hand. Where anything in Part 4 disagrees with it, the design system wins.</p>
+      <div class="bg-white rounded-xl border-2 border-dsBlue p-6 mb-10">
+        <p class="font-bold text-dsBlack mb-2">Website design system (generated from the site repo)</p>
+        <p class="text-gray-600 text-sm mb-3">Tokens, every component with its rules and a live preview, Bob&rsquo;s 14 decisions (19 Dec 2026), imagery by section, motion and search rules. Page structure is: compact hero, intro, sections, the closing &ldquo;Tell us what you&rsquo;re trying to do&rdquo; form, then the shared footer.</p>
+        <div class="flex flex-wrap gap-y-2"><a href="docs/web-design-system/" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Open the website design system &rarr;</a><a href="docs/web-design-system/#component-section" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Section component &rarr;</a><a href="docs/web-design-system/#component-hero-dark" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Compact hero &rarr;</a><a href="docs/web-design-system/#component-closing-form" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Closing form &rarr;</a></div>
       </div>
+
 
       <h3 class="text-xl font-bold mb-4">Required Files</h3>
       <div class="overflow-x-auto">
@@ -2277,73 +2240,17 @@ Style: Clean lines, no gradients, no 3D effects, no neon, executive tone.
   <section id="components" class="py-20 px-6">
     <div class="max-w-screen-xl mx-auto">
       <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6" style="letter-spacing:-0.02em">Component Library</h2>
-      <p class="text-gray-600 text-lg mb-10 max-w-3xl">Live-rendered examples of the DS design system components. All use Tailwind utility classes — no custom CSS required.</p>
-
-      <!-- Buttons -->
-      <h3 class="text-xl font-bold mb-4">Buttons — Three Tiers</h3>
-      <div class="bg-dsGray rounded-xl border border-gray-200 p-8 mb-4">
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#" class="inline-flex items-center gap-2 bg-dsBlue text-white px-6 py-3 text-sm font-medium rounded-full hover:bg-dsBlack transition" onclick="return false">Talk it over &rarr;</a>
-          <a href="#" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-dsBlack px-6 py-3 text-sm font-medium rounded-full hover:border-dsBlack transition" onclick="return false">See the work &rarr;</a>
-          <a href="#" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:gap-3 transition-all" onclick="return false">View All &rarr;</a>
-        </div>
+      <p class="text-gray-600 text-lg mb-6 max-w-3xl">The site&rsquo;s components (buttons, labels, cards, stat rows, tables, FAQ, logo ribbon, heroes, closing form and the rest) are documented in the generated website design system, with live previews. The hand-written examples that used to sit here are retired.</p>
+      <div class="bg-white rounded-xl border-2 border-dsBlue p-6 mb-10">
+        <p class="font-bold text-dsBlack mb-2">Components with rules and previews</p>
+        <p class="text-gray-600 text-sm mb-3">Buttons are <code class="bg-gray-50 px-1 rounded text-xs font-mono">ds-btn</code> classes. Labels appear only in the hero (page type) and on navigation aids, in sentence case with normal tracking: no uppercase, no monospace, and no pills. FAQs use <code class="bg-gray-50 px-1 rounded text-xs font-mono">ds-faq</code>. Tables use <code class="bg-gray-50 px-1 rounded text-xs font-mono">ds-table</code> and stack into a card per row on phones.</p>
+        <div class="flex flex-wrap gap-y-2"><a href="docs/web-design-system/#component-buttons" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Buttons &rarr;</a><a href="docs/web-design-system/#component-label" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Labels &rarr;</a><a href="docs/web-design-system/#component-card" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Card &rarr;</a><a href="docs/web-design-system/#component-stat-row" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Stat row &rarr;</a><a href="docs/web-design-system/#component-table" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">Table &rarr;</a><a href="docs/web-design-system/#component-faq" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:underline mr-6">FAQ &rarr;</a></div>
       </div>
-      <div class="bg-dsBlack rounded-xl p-8 mb-4">
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#" class="inline-flex items-center gap-2 bg-dsBlue text-white px-6 py-3 rounded-full hover:bg-dsBlack hover:ring-2 hover:ring-white/40 font-medium transition" onclick="return false">Talk it over &rarr;</a>
-          <a href="#" class="inline-flex items-center gap-2 border border-gray-500 text-white hover:border-white px-6 py-3 font-medium rounded-full transition" onclick="return false">See the work &rarr;</a>
-        </div>
-        <p class="text-gray-300 text-sm mt-4">On dark bands the primary stays dsBlue and hovers to dsBlack with a faint white ring. It never inverts to a white button. The outline goes thin and gray.</p>
-      </div>
-      <p class="text-sm text-gray-500 mb-4">Outline buttons are thin (<code class="bg-gray-50 px-1 rounded text-xs font-mono">border</code>, not <code class="bg-gray-50 px-1 rounded text-xs font-mono">border-2</code>) and normal case. The older heavy, uppercase outline is retired.</p>
-      <details class="mb-10">
-        <summary class="cursor-pointer text-sm font-semibold text-dsBlue hover:underline">View button code</summary>
-        <pre class="mt-2 bg-gray-50 rounded-lg p-4 text-xs font-mono text-gray-700 overflow-x-auto"><code>&lt;!-- Tier 1: Primary Filled (the only dsBlue button) --&gt;
-&lt;a data-cta="primary" class="inline-flex items-center gap-2 bg-dsBlue text-white
-   px-6 py-3 text-sm font-medium rounded-full
-   hover:bg-dsBlack transition"&gt;
-  Talk it over &amp;rarr;
-&lt;/a&gt;
 
-&lt;!-- Tier 1 inside a dark band: no white inversion --&gt;
-&lt;a data-cta="primary" class="inline-flex items-center gap-2 bg-dsBlue text-white
-   px-6 py-3 rounded-full hover:bg-dsBlack
-   hover:ring-2 hover:ring-white/40 font-medium transition"&gt;
-  Talk it over &amp;rarr;
-&lt;/a&gt;
-
-&lt;!-- Tier 1, homepage hero size (dark hero; offer-named on the homepage) --&gt;
-&lt;a data-cta="home-build-with-us" class="inline-flex items-center gap-2 bg-dsBlue text-white
-   px-8 py-4 rounded-full font-semibold
-   hover:bg-dsBlack hover:ring-2 hover:ring-white/40 transition-all"&gt;
-  Build with Us &amp;rarr;
-&lt;/a&gt;
-
-&lt;!-- Tier 2: Outline, on light --&gt;
-&lt;a data-cta="secondary" class="inline-flex items-center justify-center gap-2
-   border border-gray-300 text-dsBlack px-6 py-3 text-sm
-   font-medium rounded-full hover:border-dsBlack transition"&gt;
-  See the work &amp;rarr;
-&lt;/a&gt;
-
-&lt;!-- Tier 2: Outline, on dark --&gt;
-&lt;a data-cta="secondary" class="inline-flex items-center gap-2
-   border border-gray-500 text-white hover:border-white
-   px-6 py-3 font-medium rounded-full transition"&gt;
-  See the work &amp;rarr;
-&lt;/a&gt;
-
-&lt;!-- Tier 3: Text Link --&gt;
-&lt;a class="inline-flex items-center gap-2 text-dsBlue font-semibold
-   text-sm uppercase tracking-wider
-   hover:gap-3 transition-all"&gt;
-  View All &amp;rarr;
-&lt;/a&gt;</code></pre>
-      </details>
 
       <!-- Header dropdown menus -->
       <h3 class="text-xl font-bold mb-4">Header Dropdown Menus</h3>
-      <p class="text-gray-600 mb-4 max-w-3xl">Services and Healthcare share one dropdown style. Each item has an icon, a title and a one-line description. A gray side column holds secondary links (More, Popular). A footer row carries an overview link and the primary CTA. The panel is 560px wide. Build with Us is the first Services item. The header button itself reads &ldquo;Get Started&rdquo; (Bob, 10 Nov 2026: keep it for now).</p>
+      <p class="text-gray-600 mb-4 max-w-3xl">Services and Healthcare share one dropdown style. Each item has an icon, a title and a one-line description. A gray side column holds secondary links (More, Popular). A footer row carries an overview link and the primary CTA. The panel is 560px wide. Build with Us is the first Services item. The header button reads &ldquo;Talk it over&rdquo;, like every contact action (decision 4, 19 Dec 2026). The side-column heading follows the label rule: sentence case, normal tracking, no monospace (decision 6).</p>
       <style>
         .gdd { width: 560px; max-width: 100%; background:#fff; border:1px solid #e5e7eb; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.08); }
         .gdd .ds-dd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 190px; }
@@ -2356,7 +2263,7 @@ Style: Clean lines, no gradients, no 3D effects, no neon, executive tone.
         .gdd .ds-dd-ic { width: 30px; height: 30px; border-radius: 8px; background: #eef1ff; color: #304FFF; display: flex; align-items: center; justify-content: center; }
         .gdd .ds-dd-ic svg { width: 16px; height: 16px; }
         .gdd .ds-dd-side { background: #f5f5f5; border-left: 1px solid #e5e7eb; padding: 16px 18px; }
-        .gdd .ds-dd-k { font-family: 'Roboto Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6b7280; margin: 0 0 8px; }
+        .gdd .ds-dd-k { font-size: 14px; font-weight: 600; color: #4B5563; margin: 0 0 8px; }
         .gdd .ds-dd-side a { display: block; font-size: 14px; color: #111827; text-decoration: none; padding: 5px 0; line-height: 1.35; }
         .gdd .ds-dd-side a:hover { color: #304FFF; }
         .gdd .ds-dd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #e5e7eb; padding: 12px 18px; background: #fff; }
@@ -2411,85 +2318,6 @@ Healthcare uses .ds-healthcare-inner.ds-dd with the same children.
 Mobile mirrors both menus as accordions (item titles, then the side links).</code></pre>
       </details>
 
-      <!-- Cards -->
-      <h3 class="text-xl font-bold mb-4">Cards</h3>
-      <div class="grid md:grid-cols-3 gap-6 mb-4">
-        <!-- Standard Card -->
-        <div class="border border-gray-200 rounded-xl p-6 hover:border-dsBlue hover:shadow-sm transition-all bg-white">
-          <div class="text-3xl font-bold text-dsBlue mb-1">96%</div>
-          <div class="text-gray-500 text-sm">Treat-in-place rate</div>
-          <p class="text-gray-600 text-sm mt-3">Stat card pattern. Bold metric with supporting context. Hover highlights border in dsBlue.</p>
-        </div>
-        <!-- Image Card -->
-        <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-dsBlue hover:shadow-lg transition-all group">
-          <div class="aspect-video bg-gradient-to-br from-dsBlue/20 to-dsTeal/20 flex items-center justify-center overflow-hidden">
-            <span class="text-dsBlue/50 text-sm font-mono">16:9 image area</span>
-          </div>
-          <div class="p-6">
-            <p class="text-xs font-medium text-dsBlue uppercase tracking-wider mb-2">Healthcare</p>
-            <h4 class="font-bold mb-2">Image Card Example</h4>
-            <p class="text-gray-600 text-sm">Image cards use aspect-video for 16:9 ratio. Image scales 105% on group hover.</p>
-          </div>
-        </div>
-        <!-- Testimonial Card -->
-        <div class="border border-gray-200 rounded-xl p-8 bg-white">
-          <p class="text-gray-600 italic mb-6">"Testimonial cards use italic quote text, followed by an author row with avatar, name, and title."</p>
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-full bg-dsBlue/10 flex items-center justify-center text-dsBlue font-bold text-sm">JD</div>
-            <div>
-              <div class="font-semibold text-dsBlack">Jane Doe</div>
-              <div class="text-gray-500 text-sm">CTO, Example Health</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <details class="mb-10">
-        <summary class="cursor-pointer text-sm font-semibold text-dsBlue hover:underline">View card code patterns</summary>
-        <pre class="mt-2 bg-gray-50 rounded-lg p-4 text-xs font-mono text-gray-700 overflow-x-auto"><code>&lt;!-- Standard/Stat Card --&gt;
-border border-gray-200 rounded-xl p-6 hover:border-dsBlue hover:shadow-sm
-
-&lt;!-- Image Card --&gt;
-bg-white rounded-xl overflow-hidden border border-gray-200
-  Image: aspect-video object-cover, group-hover:scale-105
-  Body: p-6
-  hover:border-dsBlue hover:shadow-lg
-
-&lt;!-- Testimonial Card --&gt;
-border border-gray-200 rounded-xl p-8
-  Quote: text-gray-600 italic mb-6
-  Avatar: w-12 h-12 rounded-full
-  Name: font-semibold text-dsBlack
-  Title: text-gray-500 text-sm</code></pre>
-      </details>
-
-      <!-- Pills / Labels -->
-      <h3 class="text-xl font-bold mb-4">Pills &amp; Labels</h3>
-      <div class="bg-dsGray rounded-xl border border-gray-200 p-8 mb-4">
-        <div class="flex flex-wrap gap-3">
-          <span class="inline-block bg-dsBlue/10 text-dsBlue text-xs font-medium px-3 py-1 rounded-full uppercase tracking-wider">Healthcare</span>
-          <span class="inline-block bg-dsBlue/10 text-dsBlue text-xs font-medium px-3 py-1 rounded-full uppercase tracking-wider">AI</span>
-          <span class="inline-block bg-dsBlue/10 text-dsBlue text-xs font-medium px-3 py-1 rounded-full uppercase tracking-wider">Development</span>
-          <span class="inline-block bg-dsTeal/10 text-dsTeal text-xs font-medium px-3 py-1 rounded-full uppercase tracking-wider">Virtual Care</span>
-          <span class="inline-block bg-gray-200 text-gray-600 text-xs font-medium px-3 py-1 rounded-full uppercase tracking-wider">Filter Inactive</span>
-        </div>
-      </div>
-      <details class="mb-10">
-        <summary class="cursor-pointer text-sm font-semibold text-dsBlue hover:underline">View pill code</summary>
-        <pre class="mt-2 bg-gray-50 rounded-lg p-4 text-xs font-mono text-gray-700 overflow-x-auto"><code>inline-block bg-dsBlue/10 text-dsBlue text-xs font-medium
-px-3 py-1 rounded-full uppercase tracking-wider</code></pre>
-      </details>
-
-      <!-- Section Labels -->
-      <h3 class="text-xl font-bold mb-4">Section Labels</h3>
-      <div class="bg-dsGray rounded-xl border border-gray-200 p-8 mb-4">
-        <p class="text-xs font-medium text-dsBlue uppercase tracking-wider mb-2">Section Label Example</p>
-        <h2 class="text-2xl font-bold" style="letter-spacing:-0.02em">Heading Following Label</h2>
-      </div>
-      <details class="mb-10">
-        <summary class="cursor-pointer text-sm font-semibold text-dsBlue hover:underline">View label code</summary>
-        <pre class="mt-2 bg-gray-50 rounded-lg p-4 text-xs font-mono text-gray-700 overflow-x-auto"><code>text-xs font-medium text-dsBlue uppercase tracking-wider</code></pre>
-      </details>
-
       <!-- Grid Patterns -->
       <h3 class="text-xl font-bold mb-4">Grid Patterns</h3>
       <div class="grid md:grid-cols-3 gap-6 mb-4">
@@ -2505,38 +2333,15 @@ px-3 py-1 rounded-full uppercase tracking-wider</code></pre>
 
       <!-- Comparison tables -->
       <h3 class="text-xl font-bold mb-4">Comparison Tables</h3>
-      <p class="text-gray-600 mb-4 max-w-3xl">When a table compares types of providers, the Digital Scientists row is a solid dsBlue band with white text, so the reader finds it at a glance. The header is dsBlack. Compare categories, never named firms.</p>
-      <div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white mb-2">
-        <table class="w-full text-base border-collapse" style="margin:0">
-          <thead class="bg-dsBlack"><tr><th scope="col" class="text-left font-semibold text-white px-5 py-4">Provider type</th><th scope="col" class="text-left font-semibold text-white px-5 py-4">Quality</th><th scope="col" class="text-left font-semibold text-white px-5 py-4">Speed</th></tr></thead>
-          <tbody>
-            <tr class="border-b border-gray-200 last:border-0"><td class="align-top px-5 py-4 text-gray-700 font-semibold text-dsBlack">Strategy firms</td><td class="align-top px-5 py-4 text-gray-700">A plan, not software</td><td class="align-top px-5 py-4 text-gray-700">Months, then a handoff</td></tr>
-            <tr class="bg-dsBlue"><td class="align-top px-5 py-4 text-white font-bold">Digital Scientists</td><td class="align-top px-5 py-4 text-white font-medium"><strong>Production-grade, every change reviewed</strong></td><td class="align-top px-5 py-4 text-white font-medium"><strong>Working software in two weeks</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="text-sm text-gray-500 mb-4">Categories, not ratings of any one firm.</p>
-      <details class="mb-10">
-        <summary class="cursor-pointer text-sm font-semibold text-dsBlue hover:underline">View table code</summary>
-        <pre class="mt-2 bg-gray-50 rounded-lg p-4 text-xs font-mono text-gray-700 overflow-x-auto"><code>Wrapper: overflow-x-auto rounded-2xl border border-gray-200 bg-white
-Table:   w-full text-base border-collapse
-Header:  thead bg-dsBlack; th text-left font-semibold text-white px-5 py-4
-Row:     tr border-b border-gray-200 last:border-0
-         first td: align-top px-5 py-4 font-semibold text-dsBlack; others text-gray-700
-DS row:  tr bg-dsBlue
-         first td: align-top px-5 py-4 text-white font-bold
-         others:   align-top px-5 py-4 text-white font-medium, value in &lt;strong&gt;
-Note:    p text-sm text-gray-500 mt-3 under the table
-Live:    healthcare/software-pe-companies/</code></pre>
-      </details>
+      <p class="text-gray-600 mb-10 max-w-3xl">Build every table with the <a href="docs/web-design-system/#component-table" class="text-dsBlue font-medium hover:underline">Table component</a> (decision 8: a card per row under 640px, never cut off, no sideways scroll). When a table compares provider types, compare categories, never named firms, and say so in a note under the table.</p>
 
       <!-- In healthcare cross-link strip -->
       <h3 class="text-xl font-bold mb-4">&ldquo;In healthcare&rdquo; Cross-Link Strip</h3>
-      <p class="text-gray-600 mb-4 max-w-3xl">General service pages end with a thin strip that points to their healthcare counterparts, just above the closing CTA. One eyebrow label, then descriptive links. The anchor text is the target page&rsquo;s main phrase, never &ldquo;learn more&rdquo;.</p>
+      <p class="text-gray-600 mb-4 max-w-3xl">General service pages end with a thin strip that points to their healthcare counterparts, just above the closing CTA. One label in the system&rsquo;s label style (sentence case, normal tracking, no uppercase), then descriptive links. The anchor text is the target page&rsquo;s main phrase, never &ldquo;learn more&rdquo;.</p>
       <div class="rounded-xl border border-gray-200 mb-4 overflow-hidden">
         <section class="py-10 px-6 bg-white border-t border-gray-100" aria-label="In healthcare">
           <div class="max-w-screen-xl mx-auto flex flex-wrap items-center gap-x-8 gap-y-3">
-            <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">In healthcare</span><a href="#" onclick="return false" class="inline-flex items-center gap-1 font-semibold text-dsBlack hover:text-dsBlue">Healthcare integrations &rarr;</a><a href="#" onclick="return false" class="inline-flex items-center gap-1 font-semibold text-dsBlack hover:text-dsBlue">EHR integration &rarr;</a>
+            <span class="text-sm font-semibold text-dsBlue">In healthcare</span><a href="#" onclick="return false" class="inline-flex items-center gap-1 font-semibold text-dsBlack hover:text-dsBlue">Healthcare integrations &rarr;</a><a href="#" onclick="return false" class="inline-flex items-center gap-1 font-semibold text-dsBlack hover:text-dsBlue">EHR integration &rarr;</a>
           </div>
         </section>
       </div>
@@ -2545,7 +2350,7 @@ Live:    healthcare/software-pe-companies/</code></pre>
         <pre class="mt-2 bg-gray-50 rounded-lg p-4 text-xs font-mono text-gray-700 overflow-x-auto"><code>&lt;!-- hc-crosslink:start --&gt;
 &lt;section class="py-10 px-6 bg-white border-t border-gray-100" aria-label="In healthcare"&gt;
   &lt;div class="max-w-screen-xl mx-auto flex flex-wrap items-center gap-x-8 gap-y-3"&gt;
-    &lt;span class="text-xs font-medium text-dsBlue uppercase tracking-wider"&gt;In healthcare&lt;/span&gt;
+    &lt;span class="ds-label"&gt;In healthcare&lt;/span&gt;
     &lt;a href="../healthcare/integrations/"
        class="inline-flex items-center gap-1 font-semibold text-dsBlack hover:text-dsBlue"&gt;Healthcare integrations &amp;rarr;&lt;/a&gt;
   &lt;/div&gt;
@@ -2555,24 +2360,7 @@ Live:    healthcare/software-pe-companies/</code></pre>
 
       <!-- FAQ Accordion -->
       <h3 class="text-xl font-bold mb-4">FAQ Accordion</h3>
-      <div class="bg-dsGray rounded-xl border border-gray-200 p-8 mb-4">
-        <div class="space-y-3">
-          <details class="group bg-white border border-gray-200 rounded-xl p-6 hover:border-dsBlue transition open:border-dsBlue open:shadow-sm">
-            <summary class="flex justify-between items-center cursor-pointer list-none gap-4">
-              <h3 class="font-bold text-dsBlack text-lg">How does the FAQ accordion work?</h3>
-              <svg class="w-5 h-5 text-dsBlue flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="text-gray-600 leading-relaxed mt-4 text-sm">Each FAQ item is a <code class="bg-gray-50 px-1 rounded text-xs font-mono">&lt;details&gt;</code> element with a <code class="bg-gray-50 px-1 rounded text-xs font-mono">&lt;summary&gt;</code>. The question is an h3, a blue chevron flips when open, and the open item gets a blue border. This is the one FAQ pattern on the site; copy it from <code class="bg-gray-50 px-1 rounded text-xs font-mono">services/forward-deployed-ai-engineering/</code>. Button accordions, plus icons and static Q&amp;A card grids are retired.</div>
-          </details>
-          <details class="group bg-white border border-gray-200 rounded-xl p-6 hover:border-dsBlue transition open:border-dsBlue open:shadow-sm">
-            <summary class="flex justify-between items-center cursor-pointer list-none gap-4">
-              <h3 class="font-bold text-dsBlack text-lg">What about Swiper carousels?</h3>
-              <svg class="w-5 h-5 text-dsBlue flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="text-gray-600 leading-relaxed mt-4 text-sm">Carousels use Swiper.js (v11). Include the Swiper CSS and JS CDN links. Initialize via <code class="bg-gray-50 px-1 rounded text-xs font-mono">ds-wp-interactivity.js</code> which auto-detects <code class="bg-gray-50 px-1 rounded text-xs font-mono">.swiper</code> containers.</div>
-          </details>
-        </div>
-      </div>
+      <p class="text-gray-600 mb-4 max-w-3xl">One FAQ pattern site-wide: the <a href="docs/web-design-system/#component-faq" class="text-dsBlue font-medium hover:underline">FAQ component</a> (<code class="bg-gray-50 px-1 rounded text-xs font-mono">ds-faq</code>, native details and summary rows, 44px minimum, whole row clickable). Keep any FAQPage JSON-LD text identical to the visible text.</p>
     </div>
   </section>
 
@@ -2590,19 +2378,19 @@ Live:    healthcare/software-pe-companies/</code></pre>
         <div class="bg-white rounded-xl border-2 border-dsBlue p-6">
           <div class="inline-block bg-dsBlue text-white text-xs font-semibold px-3 py-1 rounded-full uppercase mb-3">Tier 1: High Intent</div>
           <h4 class="font-bold mb-2">Talk it over</h4>
-          <p class="text-gray-600 text-sm mb-3">The one primary label, site-wide (Bob, 9 Nov 2026). Links to <code class="bg-gray-50 px-1 rounded text-xs font-mono">/start/?route=&hellip;&amp;source=&hellip;</code> or to the page&rsquo;s inline <code class="bg-gray-50 px-1 rounded text-xs font-mono">#start</code> form. Solid dsBlue, hover dsBlack, never turns white on hover. The only dsBlue button on a page. On a dsBlue band it is white with blue text, hover dsBlack with white text. The homepage hero names the two offers instead (Build with Us, Start with a Blueprint). The header button reads &ldquo;Get Started&rdquo; (Bob, 10 Nov 2026: keep it for now).</p>
+          <p class="text-gray-600 text-sm mb-3">The one primary label, site-wide (Bob, 9 Nov 2026). Links to <code class="bg-gray-50 px-1 rounded text-xs font-mono">/start/?route=&hellip;&amp;source=&hellip;</code> or to the page&rsquo;s inline <code class="bg-gray-50 px-1 rounded text-xs font-mono">#start</code> form. The contact action is &ldquo;Talk it over&rdquo; everywhere, nav included (decision 4, 19 Dec 2026). Styling: <a href="docs/web-design-system/#component-buttons" class="text-dsBlue hover:underline">Buttons</a> in the website design system. The homepage hero names the two offers instead (Build with Us, Start with a Blueprint).</p>
           <a href="#" class="inline-flex items-center gap-2 bg-dsBlue text-white px-5 py-2.5 text-sm font-medium rounded-full hover:bg-dsBlack transition" onclick="return false">Talk it over &rarr;</a>
         </div>
         <div class="bg-white rounded-xl border border-gray-200 p-6">
           <div class="inline-block bg-dsBlue/10 text-dsBlue text-xs font-semibold px-3 py-1 rounded-full uppercase mb-3">Tier 2: Mid Intent</div>
           <h4 class="font-bold mb-2">See the work &middot; Ways to start &middot; How we work</h4>
-          <p class="text-gray-600 text-sm mb-3">Thin outline button, normal case. For visitors still looking: the work, the ways to start, the method. Sits next to the primary.</p>
+          <p class="text-gray-600 text-sm mb-3">Secondary button (<code class="bg-gray-50 px-1 rounded text-xs font-mono">ds-btn-secondary</code>). For visitors still looking: the work, the ways to start, the method. Sits next to the primary.</p>
           <a href="#" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-dsBlack px-5 py-2.5 text-sm font-medium rounded-full hover:border-dsBlack transition" onclick="return false">See the work &rarr;</a>
         </div>
         <div class="bg-white rounded-xl border border-gray-200 p-6">
           <div class="inline-block bg-gray-200 text-gray-600 text-xs font-semibold px-3 py-1 rounded-full uppercase mb-3">Tier 3: Awareness</div>
           <h4 class="font-bold mb-2">Read More</h4>
-          <p class="text-gray-600 text-sm mb-3">Links to a service page or case study. Text link with arrow. Used for early-stage visitors — blog inline CTAs, sidebar prompts.</p>
+          <p class="text-gray-600 text-sm mb-3">Links to a service page or case study. Text button (<code class="bg-gray-50 px-1 rounded text-xs font-mono">ds-btn-text</code>, underlined). Used for early-stage visitors: blog inline CTAs, sidebar prompts.</p>
           <a href="#" class="inline-flex items-center gap-2 text-dsBlue font-semibold text-sm hover:gap-3 transition-all" onclick="return false">How the Blueprint works &rarr;</a>
         </div>
       </div>
@@ -2623,6 +2411,7 @@ Live:    healthcare/software-pe-companies/</code></pre>
         <div class="bg-white rounded-xl border border-gray-200 p-6">
           <h4 class="font-bold mb-3 text-red-700">Retired Phrases</h4>
           <ul class="space-y-2 text-sm text-gray-600">
+            <li>&#10005; "Get Started" → use "Talk it over", nav included (decision 4)</li>
             <li>&#10005; "Start a Conversation" → use "Talk it over"</li>
             <li>&#10005; "Schedule a call", "Schedule AI Opportunity Call", "Book a strategy consultation", "Discuss Your AI Opportunity" → use "Talk it over" (booking happens after the form)</li>
             <li>&#10005; Any assessment CTA ("Get Assessment" and the like). Assessments are retired as offers.</li>
@@ -4431,12 +4220,19 @@ End with a "Talk it over" CTA linking to /start/, and link the page this post su
         </a>
 
         <!-- Web Implementation -->
+        <a href="docs/web-design-system/" class="guide-card bg-white hover:border-dsBlue transition-colors group block">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">Web</span>
+          </div>
+          <h4 class="font-bold mb-2 group-hover:text-dsBlue transition-colors">Website Design System</h4>
+          <p class="text-gray-600 text-sm">Generated from the site repo: tokens, components with previews, the 14 decisions, imagery by section, motion and search rules. Wins over older website guidance.</p>
+        </a>
         <a href="https://github.com/bobklein/ds-brand-guide/blob/main/docs/web-implementation.md" target="_blank" class="guide-card bg-white hover:border-dsBlue transition-colors group block">
           <div class="flex items-center gap-2 mb-3">
             <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">Web</span>
           </div>
           <h4 class="font-bold mb-2 group-hover:text-dsBlue transition-colors">Web Implementation</h4>
-          <p class="text-gray-600 text-sm">HTML templates, Tailwind classes, CSS overrides, JS config. Everything for website builds.</p>
+          <p class="text-gray-600 text-sm">Build, deployment, SEO, CSP and forms reference. Component styling lives in the website design system.</p>
         </a>
 
         <!-- Image Generation -->
