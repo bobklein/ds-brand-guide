@@ -266,6 +266,8 @@ Status indicators should be the **brightest visual elements** in any composition
 
 ### 4.5 Color Pairing Rules
 
+> **Website:** use the light and dark themes and the AA neutrals in the [website design system](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#palette). On dark grounds labels and text links are dsTeal (decision 7); no charcoal (#333) bands. This table is for other media.
+
 | Background | Text | Buttons | Links |
 |------------|------|---------|-------|
 | White / dsGray | dsBlack headings, gray-600 body | bg-dsBlue text-white | text-dsBlue |
@@ -308,13 +310,15 @@ Status indicators should be the **brightest visual elements** in any composition
 
 ### 5.2 Typography Scale
 
+> **Website:** the site type scale (phone and desktop) is in the [website design system](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#type). Labels there are sentence case with normal tracking, never uppercase or monospace (decision 6). The scale below is the general reference for other media.
+
 | Element | Size | Weight | Additional |
 |---------|------|--------|------------|
 | h1 (hero titles) | 3.5rem (56px) | 800 (ExtraBold) | letter-spacing: -0.02em |
 | h2 (section headings) | 2.5rem (40px) | 700 (Bold) | letter-spacing: -0.02em |
 | h3 (subsection / card headings) | 1.5rem (24px) | 600 (SemiBold) | letter-spacing: -0.02em |
 | h4 (card titles alt) | 1.25rem (20px) | 600 (SemiBold) | letter-spacing: -0.02em |
-| h5 / label | 0.875rem (14px) | 600 (SemiBold) | dsBlue, uppercase, tracking 0.05em |
+| h5 / label | 0.875rem (14px) | 600 (SemiBold) | dsBlue |
 | Body | 1.125rem (18px) | 400 (Regular) | line-height: 1.6 |
 | Small / caption | 0.875rem (14px) | 400 (Regular) | |
 
@@ -324,7 +328,7 @@ Status indicators should be the **brightest visual elements** in any composition
 
 | Channel | Primary Font | Fallback | Notes |
 |---------|-------------|----------|-------|
-| Website | Inter (Google Fonts CDN) | system-ui, sans-serif | Loaded via `display=swap` |
+| Website | Inter (self-hosted in public/fonts) | system-ui, sans-serif | Roboto Mono for code only, never labels |
 | LinkedIn graphics | Inter (installed locally) | — | Export as image, no fallback needed |
 | Email | Arial, Helvetica, sans-serif | System font stack | Email clients don't support web fonts reliably |
 | Google Slides | Inter (upload to Slides) | Arial | Install Inter on presentation machine |
@@ -333,12 +337,7 @@ Status indicators should be the **brightest visual elements** in any composition
 
 ### 5.4 Responsive Typography (Web)
 
-| Element | Desktop | Mobile (< 768px) |
-|---------|---------|-------------------|
-| h1 | 3.5rem | 2.25rem |
-| h2 | 2.5rem | 1.75rem |
-
-See `web-implementation.md` §2 for Tailwind class strings.
+See the [website design system type scale](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#type) for phone and desktop sizes.
 
 ---
 
@@ -746,20 +745,7 @@ Risk at Digital Scientists is managed through discipline — not avoided through
 
 ### 8.3 Service Page Heroes
 
-Show what DS delivers — the capability made tangible.
-
-**Preferred image types (priority order):**
-1. Product screenshot or dashboard showing real DS work
-2. Device mockup (phone, tablet, laptop) showing a real interface
-3. Custom illustration in the blog hero visual language
-
-**Do NOT use:**
-- Raw phone screenshots with removed backgrounds
-- Personal headshots
-- Generic stock photos
-- Canva-style graphics
-
-**Composition:** Landscape preferred. Portrait (mobile app) uses constrained width. Consistent rounded-2xl shadow-xl treatment. White background (service pages are inner pages).
+> **Website imagery by section wins:** see [imagery by section](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#imagery-by-section) (decision 9). Service page heroes are blue-ink blueprint sketches on graph-paper notebooks with drafting tools and a handwritten title. Verticals use bold ink illustrations with a slanted title banner; method pages use engraved diagrams; the Scientist is homepage only. Be very careful changing current imagery.
 
 ### 8.4 Case Study Heroes
 
@@ -777,6 +763,8 @@ Show the product we built — the work made visible.
 - Clean, uncluttered — no browser chrome, no system UI, no debug overlays
 
 ### 8.5 Homepage & Landing Page Heroes
+
+> On the website the Scientist chalk-line illustration is for the homepage only, never elsewhere ([imagery by section](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#imagery-by-section)).
 
 Set the brand tone — structured, confident, distinctive.
 
@@ -1013,67 +1001,13 @@ Post-launch cleanup items (site live on Netlify as of Feb 2026):
 
 ### 12.1 Design System Summary
 
-The DS website uses Tailwind CSS (CDN) with a custom color/font configuration. All pages share a common design system.
+The website design system is generated from the site repo (the single source of truth, Bob 19 Dec 2026) into [`web-design-system/README.md`](web-design-system/README.md) and served at https://bobklein.github.io/ds-brand-guide/docs/web-design-system/. It covers tokens, every component with rules, markup and a live preview, Bob's 14 decisions, imagery by section, motion and search rules. Do not restate it here; rerun `python3 tools/sync_site_design_system.py` to update it.
 
-**Section Pattern:**
-- Full-width backgrounds alternating `bg-white` / `bg-dsGray`
-- Content constrained to `max-w-screen-xl mx-auto` (1280px)
-- Section padding: `py-20 px-6` (80px vertical, 24px horizontal)
-
-**Cards:**
-- Standard: `rounded-xl border border-gray-200 p-6 hover:border-dsBlue hover:shadow-sm`
-- Image cards: `rounded-xl overflow-hidden border border-gray-200` with `aspect-video object-cover` image and `p-6` body
-- Equal height via flexbox (cards in grids match tallest card)
-
-**Buttons (3 tiers):**
-1. **Primary filled:** `bg-dsBlue text-white px-6 py-3 text-sm rounded-full font-medium hover:bg-dsBlack` — normal case. The only dsBlue button on a page; label is **"Talk it over"** site-wide (Bob, 9 Nov 2026), linking to `/start/?route=…&source=…` or the page's inline `#start` form. Inside dark bands it never inverts to white: `hover:bg-dsBlack hover:ring-2 hover:ring-white/40`. Homepage hero size: `px-8 py-4 font-semibold`, offer-named ("Build with Us", "Start with a Blueprint"). The header button reads "Get Started" (Bob, 10 Nov 2026: keep it for now).
-2. **Outline (thin, normal case):** on light `border border-gray-300 text-dsBlack px-6 py-3 text-sm font-medium rounded-full hover:border-dsBlack`; on dark `border border-gray-500 text-white hover:border-white px-6 py-3 font-medium rounded-full`. Labels: "See the work", "Ways to start", "How we work". The heavy `border-2` uppercase outline is retired.
-3. **Text link:** `text-dsBlue font-semibold text-sm uppercase tracking-wider` — with → arrow
-
-Retired CTA labels: "Start a Conversation", "Schedule a call" and its variants, and every assessment CTA (assessments are retired as offers).
-
-**Header dropdowns:** Services and Healthcare share one style (`.ds-dd-*` in `public/ds-nav.css`, markup in `public/includes/nav.html`): 560px panel; each item is an icon, a title and a one-line description; a gray side column of secondary links (More / Popular); a footer with an overview link and the "Talk it over" button. Build with Us is the first Services item.
-
-**Comparison tables:** header `bg-dsBlack` with white text. When a table compares provider types, the Digital Scientists row is a solid `bg-dsBlue` band with white text. Compare categories, not named firms.
-
-**"In healthcare" cross-link strip:** general service pages carry a thin `bg-white border-t border-gray-100` strip (between `hc-crosslink:start` / `hc-crosslink:end` comments) above the closing CTA: an "In healthcare" eyebrow, then descriptive links whose anchor text is the target page's main phrase.
-
-**Labels:** `text-xs font-medium text-dsBlue uppercase tracking-wider`
-
-**Pills:** `inline-block bg-dsBlue/10 text-dsBlue text-xs font-medium px-3 py-1 rounded-full uppercase tracking-wider`
+Key points: the contact action is "Talk it over" everywhere, nav included; labels appear only in the hero (page type) and on navigation aids, in sentence case; no charcoal bands; every page ends with the closing "Tell us what you're trying to do" form; no scroll fade-ins on text.
 
 ### 12.2 Component Inventory
 
-The site uses 24 component patterns. Each has a live reference page and a full HTML template in the web implementation companion.
-
-| # | Component | Best Example Page |
-|---|-----------|------------------|
-| 1 | Dark hero header | `healthcare/index.html` |
-| 2 | Content + Image (right/left) | `healthcare/index.html` |
-| 3 | Client logo ribbon | `healthcare/index.html` |
-| 4 | Case study cards / carousel | `healthcare/index.html` |
-| 5 | Case study list grid | `case-studies/index.html` |
-| 6 | Capabilities / feature grid | `ai-machine-learning/index.html` |
-| 7 | Horizontal boxes | `healthcare/capabilities/index.html` |
-| 8 | Three-column cards with logos | `case-studies/index.html` |
-| 9 | C13 list (image cards) | `blog/index.html` |
-| 10 | Plans / pricing cards | `services/index.html` |
-| 11 | Cards 1-3 width | `healthcare/index.html` |
-| 12 | Process line / timeline | `services/blueprint/index.html` |
-| 13 | Framework lists | `healthcare/capabilities/index.html` |
-| 14 | Testimonial quote (single) | Case study pages |
-| 15 | Testimonial carousel | `healthcare/index.html` |
-| 16 | FAQ accordion | `healthcare/ai-agents/intelligent-scheduling/` |
-| 17 | Services list / tabbed accordion | `services/index.html` |
-| 18 | Condensed content / tabs | `healthcare/capabilities/ai-integration/` |
-| 19 | CTA banners | `services/blueprint/index.html` |
-| 20 | Next page navigation | `healthcare/ai-agents/intelligent-scheduling/` |
-| 21 | Benefits & images / icon cards | `services/blueprint/index.html` |
-| 22 | Dividers | Various |
-| 23 | Process timeline | `services/blueprint/index.html` |
-| 24 | Reference page mapping | See web companion §6.24 |
-
-**Full HTML templates and class strings:** See `web-implementation.md` §6.
+See the components table in the [website design system](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#components). Each component links to its rules, markup and preview.
 
 ### 12.3 Video & Animation
 
@@ -1086,6 +1020,8 @@ The site uses 24 component patterns. Each has a live reference page and a full H
 
 **Never:** Commit video files to Git. Autoplay with sound. Embed without `loading="lazy"`.
 
+Page motion (fade-ins, counters, transitions) follows the [motion](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#motion) rules.
+
 ### 12.4 SEO Principles
 
 - Every page: `<title>` (< 60 chars), `meta description` (120-160 chars), `canonical` (production URL)
@@ -1096,7 +1032,7 @@ The site uses 24 component patterns. Each has a live reference page and a full H
 - Internal links with descriptive anchor text (3-5 per page)
 - Allow all major crawlers including GPTBot, ClaudeBot, PerplexityBot
 
-**Full SEO implementation:** See `web-implementation.md` §15.
+**Full SEO implementation:** See `web-implementation.md` §15. Design changes follow the hard [search rules](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#search-rules-hard): URLs, titles, meta, canonicals, h1 text, heading order, JSON-LD and link targets stay unchanged.
 
 ---
 
@@ -1613,9 +1549,7 @@ Reference the Alpharetta office building signage.
 
 | Channel | Key Dimension |
 |---------|--------------|
-| Website section | max-width 1280px, py-20 px-6 |
-| Website hero | 1440×810, bg-dsBlack for top-of-funnel |
-| Website card | rounded-xl, border gray-200, p-6 |
+| Website | See the website design system (tokens and components) |
 | Blog hero | 1440×810, 16:9, WebP, < 200KB |
 | OG image | 1200×630, PNG, < 300KB |
 | LinkedIn post | 1200×1200 (square) or 1200×627 |

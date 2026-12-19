@@ -3,11 +3,13 @@
 **Companion to:** `brand-guide.md` (master brand guide)
 **Purpose:** HTML templates, Tailwind classes, CSS overrides, JS configuration, and deployment details for building DS web pages. Read the master brand guide first for brand context, then use this file for implementation.
 
-**Gold Standard Reference:** `public/healthcare/index.html` — the SOLE authoritative reference for styling decisions.
-
-**Critical Rule:** NEVER reference the WordPress production site (digitalscientists.com) for styling. The WP site uses different colors (#f1f2ea beige), typography, spacing, and component patterns. `healthcare/index.html` defines the standard.
+**Styling reference:** the website design system, generated from the site repo: [Website design system](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/) (source files: [`web-design-system/README.md`](web-design-system/README.md)). It is the single source of truth for how the site looks and behaves (Bob, 19 Dec 2026). This file keeps the build, deployment, SEO, CSP and forms reference; where any styling guidance below disagrees with the design system, the design system wins.
 
 ---
+
+## Website design system (19 Dec 2026, wins over everything below)
+
+Tokens, components (with rules, markup and live previews), Bob's 14 decisions, imagery by section, motion and search rules are generated from the site repo into [`web-design-system/README.md`](web-design-system/README.md) and served at https://bobklein.github.io/ds-brand-guide/docs/web-design-system/. Do not restate them here. The sections below that used to carry hand-written component styling now point there: §2 type scale, §3 sections, §4 buttons, §5 cards, §6.1 heroes, §6.3 logo ribbon, §6.16 FAQ, §6.19 closing section, §6.26 tables, §7 spacing, §9 dark sections, §11 motion, §12 breakpoints, §14.2 case study hero.
 
 ## ⚠️ Canonical standards (2026 cleanup — supersedes anything below that conflicts)
 
@@ -16,10 +18,10 @@ A full front-end cleanup established these as the canonical rules. Where an olde
 - **Build:** CSS is the committed, purged `ds-tailwind.css` — **no Tailwind CDN.** After adding/changing any Tailwind class, run `npm run build:css` and commit the regenerated file, or the class silently does nothing live. See `BUILD.md`.
 - **Fonts:** self-hosted via `ds-fonts.css` (Inter + Roboto Mono, subset). No Google Fonts CDN.
 - **Legacy removed:** `ds-wp-layout.css` and the `.wp-content-legacy` wrapper are retired. **New pages are hand-crafted Tailwind only.**
-- **CTA standard:** primary = `bg-dsBlue text-white hover:bg-dsBlack`, **never turns white on hover.** On white, gray or black backgrounds the primary is dsBlue (inside dark bands: `hover:bg-dsBlack hover:ring-2 hover:ring-white/40`). **On a dsBlue band the primary is white:** `bg-white text-dsBlue hover:bg-dsBlack hover:text-white`, because a blue button on blue disappears (Bob, 10 Nov 2026). Label is **"Talk it over"** site-wide (Bob, 9 Nov 2026), to `/start/?route=…&source=…` or the page's inline `#start` form. Retired: "Start a Conversation", "Schedule a call" variants, every assessment CTA. The header button reads "Get Started" (Bob, 10 Nov 2026: keep it for now). Secondary = thin outline, normal case (§4.1). Track with `data-cta` attributes.
-- **Color:** use the brand tokens + dsBlue tint scale (`bg-dsBlue/5`, `/10`). **Never** stock Tailwind `blue-*`, and **no** red/amber/green/emerald — semantic states use `dsTeal`/`dsLime` (positive) or neutral `dsGray`/`dsBlack` (caution), with **dark text for contrast** (never `dsTeal` as text on white). Icons are inline SVG — **no emoji, no stock green/red check-marks.** **Check icons:** dsTeal on dark and dsBlue backgrounds, dsBlue on white or gray (Bob, 10 Nov 2026). dsTeal on white is about 1.8:1, below the WCAG 3:1 minimum for meaningful icons, and stays off body text on white.
+- **CTA standard:** buttons are the design system's [Buttons](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-buttons) (`ds-btn ds-btn-primary`, `ds-btn-secondary`, `ds-btn-text`). The contact action is **"Talk it over"** everywhere, nav included (decision 4), to `/start/?route=…&source=…` or the page's inline form. Never "Get started". Retired: "Start a Conversation", "Schedule a call" variants, every assessment CTA. Track with `data-cta` attributes.
+- **Color:** use only the tokens in the design system (palette, AA neutrals, light and dark themes); no charcoal (#333) bands. On dark grounds labels and text links are dsTeal (decision 7). **Never** stock Tailwind `blue-*`, and **no** red/amber/green/emerald; semantic states use `dsTeal`/`dsLime` (positive) or neutral `dsGray`/`dsBlack` (caution), with **dark text for contrast** (never `dsTeal` as text on white). Icons are inline SVG: **no emoji, no stock green/red check-marks.** **Check icons:** dsTeal on dark and dsBlue backgrounds, dsBlue on white or gray (Bob, 10 Nov 2026). dsTeal on white is about 1.8:1, below the WCAG 3:1 minimum for meaningful icons, and stays off body text on white.
 - **Typography:** headings `letter-spacing:-0.02em`; body target **18px/1.6**; **no em/en dashes** (— or –) in copy — use commas or hyphens (brand editorial rule).
-- **Accessibility (required on every page):** one `<h1>`; content inside `<main id="main-content">`; skip-to-content link; visible `:focus-visible` ring; nav submenus reachable via `:focus-within`; FAQ accordions use native `<details>` (Section 6.16); and a no-JS + `prefers-reduced-motion` fallback for `.fade-up` (content must not stay hidden if JS fails).
+- **Accessibility (required on every page):** one `<h1>`; content inside `<main id="main-content">`; skip-to-content link; visible `:focus-visible` ring; nav submenus reachable via `:focus-within`; FAQ accordions use the design system's FAQ component (native `<details>`); no scroll fade-ins on text, so content is visible at load, and all motion is off under `prefers-reduced-motion` (decision 11).
 - **SEO/LLM:** title, meta description, canonical, OG, and JSON-LD on every page; if a page emits `FAQPage` schema it **must** have a matching visible FAQ.
 - **Media:** keep images < 200KB; convert oversized photos to WebP and animated GIFs to muted looping video.
 - **Images (Bob, Nov 2026):** never crop people (tall images render whole with `object-contain`, §8.3); no masked clinicians; no faceless backs; a one-line caption under any screenshot, diagram or product shot whose meaning isn't obvious (people photos don't need one); never reuse an image across pages.
@@ -159,25 +161,11 @@ See `brand-guide.md` Section 4 for the full color system rationale and usage rul
 
 ### Typography Scale
 
-| Element | Size | Weight | Other |
-|---------|------|--------|-------|
-| h1 | 3.5rem (56px) | 800 | Hero titles |
-| h2 | 2.5rem (40px) | 700 | Section headings |
-| h3 | 1.5rem (24px) | 600 | Subsection / card headings |
-| h4 | 1.25rem (20px) | 600 | Card titles (alt) |
-| h5 / label | 0.875rem (14px) | 600 | Section labels — dsBlue, uppercase, tracking 0.05em |
-| body | 1.125rem (18px) | 400 | Paragraphs |
-| small / caption | 0.875rem (14px) | 400 | Metadata, captions |
-
-All headings: `letter-spacing: -0.02em`
-Body text: `font-size: 1.125rem` (18px), `line-height: 1.6`
+> **Moved to the website design system.** See [Type](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#type). Phone and desktop sizes, line heights and weights for display, hero, h2, h3, lead, body, small, label and stat. Body never under 16px on phones; nothing under 13px. Labels are sentence case with normal tracking, never uppercase or monospace (decision 6).
 
 ### Responsive Typography
 
-| Element | Desktop | Mobile (< 768px) |
-|---------|---------|-------------------|
-| h1 | 3.5rem -> text-4xl md:text-5xl lg:text-6xl | 2.25rem |
-| h2 | 2.5rem -> text-3xl md:text-4xl | 1.75rem |
+> **Moved to the website design system.** See [Type](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#type).
 
 ---
 
@@ -185,275 +173,39 @@ Body text: `font-size: 1.125rem` (18px), `line-height: 1.6`
 
 ### 3.1 Background Alternation
 
-**How it works:** `ds-wp-interactivity.js` runs on DOMContentLoaded and applies alternating white (#FFFFFF) / dsGray (#F5F5F5) backgrounds to all `.guttenberg-block` sections. Spacer blocks (`.spacer-new`) are excluded from the count so they don't disrupt the even/odd pattern.
-
-**Sections that are SKIPPED** (their original background is preserved):
-
-| `data-bg` Value | Rendered Color | Usage |
-|-----------------|----------------|-------|
-| `#333` / `#333333` | Dark (#333333) | Dark content sections |
-| `#304fff` | dsBlue (#304FFF) | Blue CTA / feature sections |
-| `#26d9c4` | dsTeal (#26D9C4) | Teal accent sections |
-| `#d1f259` | dsLime (#D1F259) | Lime CTA banners |
-
-**All other sections** (including `#ffffff` and `#f1f2ea`) receive alternating treatment.
-
-**CSS provides fallback** alternation for pages where JS may not load, targeting `[data-bg="#f1f2ea"]` with nth-of-type rules.
+> **Moved to the website design system.** See [Section](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-section). White and dsGray sections with dsBlack dark bands; no charcoal (#333) bands. Legacy `ds-wp-interactivity.js` alternation only applies to un-migrated pages.
 
 ### 3.2 Section Dimensions
 
-- **Backgrounds:** Full viewport width (edge-to-edge)
-- **Content:** `max-width: 1280px` (max-w-screen-xl), centered with `margin: 0 auto`
-- **Vertical padding:** `padding: 5rem 0` (80px) per section
-- **Horizontal padding:** `padding: 0 1.5rem` (24px) on inner containers
-- **Spacer blocks:** `padding: 0` (height only, no visible spacing)
+> **Moved to the website design system.** See [Spacing, radius, breakpoints](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#spacing-radius-breakpoints).
 
 ### 3.3 healthcare.html Section Pattern
 
-In healthcare.html, each section is a direct child of `<body>` with explicit Tailwind backgrounds:
-
-```html
-<header class="pt-32 pb-16 px-6">             <!-- white (default) -->
-<section class="bg-white border-t border-gray-100 py-12">  <!-- logo ribbon -->
-<section class="py-20 px-6 bg-dsGray">         <!-- dsGray -->
-<section class="py-20 px-6">                    <!-- white -->
-<section class="py-20 px-6 bg-dsGray">         <!-- dsGray -->
-...
-```
-
-Content is always constrained: `<div class="max-w-screen-xl mx-auto">`.
+> **Moved to the website design system.** See [Section](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-section). Page order: compact hero, intro, sections, the closing form, then the footer.
 
 ---
 
 ## 4. Button System
 
-See `brand-guide.md` Section 6 for brand-level CTA tier definitions.
-
-### 4.1 Three CTA Tiers
-
-**Tier 1 — Primary Filled Button** (most prominent)
-```
-inline-flex items-center gap-2
-bg-dsBlue text-white
-px-6 py-3
-text-sm font-medium (500)
-rounded-full
-hover:bg-dsBlack transition
-Normal case (NOT uppercase)
-Arrow: SVG icon (w-4 h-4) or -> character
-```
-Label: "Talk it over ->" (the only primary label; the homepage hero names the offers instead)
-
-Inside a dark band (`bg-dsBlack` and similar):
-```
-inline-flex items-center gap-2 bg-dsBlue text-white px-6 py-3
-rounded-full hover:bg-dsBlack hover:ring-2 hover:ring-white/40
-font-medium transition
-```
-Never `hover:bg-white` / `hover:text-dsBlack` on a primary.
-
-**Tier 2 — Outline Button** (secondary; thin, normal case)
-```
-On light:
-inline-flex items-center justify-center gap-2
-border border-gray-300 text-dsBlack
-px-6 py-3 text-sm font-medium
-rounded-full hover:border-dsBlack transition
-
-On dark:
-inline-flex items-center gap-2
-border border-gray-500 text-white hover:border-white
-px-6 py-3 font-medium rounded-full transition
-```
-Labels: "See the work ->", "Ways to start ->", "How we work ->". The older `border-2` UPPERCASE outline is retired.
-
-**Tier 3 — Text Link CTA** (tertiary / inline)
-```
-inline-flex items-center gap-2
-text-dsBlue font-semibold (600) text-sm
-normal case (uppercase is for eyebrow labels only; Bob, 10 Nov 2026)
-hover:gap-3 transition-all
-Arrow: -> character or SVG
-```
-Example from healthcare.html: "View All ->"
-
-### 4.2 WP Button Class Mapping
-
-| WP Class | DS Pattern | Notes |
-|----------|-----------|-------|
-| `btn--main-blue` | Tier 1 (filled) | bg-dsBlue, normal case |
-| `btn--main-blue-reverse` | Tier 2 (outline) | border-dsBlue instead of dsBlack |
-| `btn--main-blue-arrow-white` | Tier 1 (filled) | Same as btn--main-blue, border: none |
-| `btn--dark` | Tier 1 variant | bg-dsBlack, hover: bg-dsBlue |
-| `btn--light` | Tier 1 variant | bg-white text-dsBlack, hover: bg-dsGray |
-| `btn--outline` | Tier 2 (outline) | border-dsBlack |
-| `btn--accent` | Tier 1 variant | bg-dsTeal text-dsBlack |
-| `c-btn` | Tier 3 (text link) | text-dsBlue, -> arrow |
-| `btn-light` | Tier 3 (text link) | Alias for text link pattern |
-
-### 4.3 `.dec` Arrow Element
-
-The WP theme uses `<span class="dec"></span>` inside buttons. In DS:
-
-```css
-.dec::before { content: '\2192'; font-size: 1rem; color: currentColor; }
-```
-
-The `.dec` element itself has NO visible styling (no width, height, or background). The arrow is rendered purely via the `::before` pseudo-element.
-
-### 4.4 Base `.btn` Properties
-
-```css
-display: inline-flex;
-align-items: center;
-gap: 0.5rem;
-padding: 0.75rem 1.5rem;
-font-weight: 500;       /* NOT 600 */
-font-size: 0.875rem;
-border-radius: 9999px;  /* rounded-full */
-text-decoration: none;
-transition: all 0.2s ease;
-cursor: pointer;
-border: none;
-/* NO text-transform */
-/* NO letter-spacing */
-```
-
-### 4.5 Arrow Buttons
-
-| Class | DS Pattern |
-|-------|-----------|
-| `arrow-btn--dark` | NOT used as dark circles. FAQ arrows: `background: none; color: #999; hover: color dsBlue` |
-| `arrow-btn--light` | w-12 h-12 bg-white text-dsBlack rounded-full, centered arrow |
-| `arrow-btn--main-blue` | Hidden (`display: none`) on product cards |
+> **Moved to the website design system.** See [Buttons](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-buttons). Primary, secondary and text buttons are `ds-btn` classes; the contact action is "Talk it over" everywhere (decision 4). The old Tailwind class strings, WP button mapping, `.dec` arrows and arrow buttons are retired for new work.
 
 ---
 
 ## 5. Card Patterns
 
-### 5.1 Standard Card (stats, features)
-```
-border border-gray-200 rounded-xl (12px) p-6
-hover: border-dsBlue shadow-sm
-Equal height: display flex, flex-direction column
-```
-
-### 5.2 Image Card (case studies, blog)
-```
-bg-white rounded-xl (12px) overflow-hidden
-border border-gray-200
-Image: aspect-video (16/9) object-cover
-       group-hover: scale-105 transition
-Body: p-6
-hover: border-dsBlue shadow-lg
-```
-
-### 5.3 Stat Card
-```
-border border-gray-200 rounded-xl p-6
-Stat number: text-3xl md:text-4xl font-bold (dsBlack or dsBlue)
-Label: text-gray-500 text-sm mt-1
-```
-
-### 5.4 Testimonial Card
-```
-border border-gray-200 rounded-xl p-8
-Quote: text-gray-600 italic mb-6
-Author row: flex items-center gap-4
-Avatar: w-12 h-12 rounded-full object-cover
-Name: font-semibold text-dsBlack
-Title: text-gray-500 text-sm
-```
-
-### 5.5 Feature/Comparison Card
-```
-bg-white rounded-2xl (16px) p-8
-border-2 border-gray-200
-Used for side-by-side comparisons (Generic vs Custom)
-```
-
-### 5.6 Equal-Height Rule
-
-Cards in grids MUST have equal heights. Apply to card wrappers:
-```css
-display: flex;
-flex-direction: column;
-```
-Card inner content uses `flex: 1` to fill available space. CTA buttons use `margin-top: auto` to align at bottom.
-
-### 5.7 Border Radius Rules
-
-| Context | Radius | Tailwind |
-|---------|--------|----------|
-| Cards (standard, image, stat) | 12px | rounded-xl |
-| Hero images, large feature images | 16px | rounded-2xl |
-| Overlays, comparison cards | 16px | rounded-2xl |
-| Buttons | 9999px | rounded-full |
-| Avatars | 50% | rounded-full |
-| Framework icons | 12px | rounded-xl |
-| WP block images | 16px | rounded-2xl |
+> **Moved to the website design system.** See [Card](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-card). Results use the [Stat row](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-stat-row) (decision 10: large black numbers on white, hairline dividers, one short line).
 
 ---
 
 ## 6. Component HTML Templates
 
+> **Before using a template in this section:** check the [website design system](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/) first. Where it has a component, use that. The templates below predate it; they have been cleaned of section eyebrow labels, `fade-up` classes and monospace numbers, and any button, table, label or dark band in them follows the design system (`ds-btn`, `ds-table`, `ds-label`, dsBlack).
+
 This section contains the full HTML template and class reference for every DS web component. When creating a new page, read the "Best Example Page" from the reference table (Section 6.24) first, copy its structure, then modify content. Never build from memory alone.
 
 ### 6.1 Hero Headers
 
-**WP Classes:** `landing-page-header`, `services-header`, `capabilities-header`, `industry-header`
-
-**Live example:** `public/healthcare/index.html` lines 142-195
-
-```html
-<!-- Hero Section -->
-<header class="pt-32 pb-16 px-6 bg-dsBlack">
-    <div class="max-w-screen-xl mx-auto">
-        <div class="grid lg:grid-cols-2 gap-12 items-center mb-12">
-            <!-- Left Content -->
-            <div>
-                <div class="inline-flex items-center gap-2 text-sm text-dsBlue font-medium mb-6">
-                    <span class="w-1.5 h-1.5 bg-dsBlue rounded-full"></span>
-                    Healthcare & Life Sciences
-                </div>
-
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-[1.1]">
-                    Healthcare software that reduces clinician burden and recovers lost revenue.
-                </h1>
-
-                <p class="text-xl text-gray-500 leading-relaxed mb-8">
-                    Description text here. One or two paragraphs max.
-                </p>
-
-                <a href="#start" data-cta="primary" class="inline-flex items-center gap-2 bg-dsBlue text-white px-6 py-3 text-sm font-medium rounded-full hover:bg-dsBlack hover:ring-2 hover:ring-white/40 transition">
-                    Talk it over
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </a>
-            </div>
-
-            <!-- Right Image -->
-            <div class="relative">
-                <img src="../images/hero-healthcare.webp" alt="Healthcare AI Platform" class="rounded-2xl shadow-xl w-full">
-            </div>
-        </div>
-
-        <!-- Optional: Stats Row (dark hero only) -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div class="border border-gray-700 rounded-xl p-6">
-                <span class="text-3xl md:text-4xl font-bold text-white">$10M+</span>
-                <p class="text-gray-500 text-sm mt-1">PDPM Revenue Recovered</p>
-            </div>
-            <!-- repeat for each stat -->
-        </div>
-    </div>
-</header>
-```
-
-**Key details:**
-- Label uses dot indicator (`w-1.5 h-1.5 bg-dsBlue rounded-full`) not `<h5>`
-- Dark heroes (`bg-dsBlack`): white text, `text-gray-500` descriptions, `border-gray-700` stat cards
-- Light heroes (`bg-white`): `text-dsBlack` headings, `text-gray-600` descriptions
-- Mobile: stacks vertically, image below text
+> **Moved to the website design system.** See [Compact hero, dark](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-hero-dark). and [Compact hero, light](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-hero-light). Decision 1: same h1, an intro of two lines at most (the rest moves to the [Intro](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-intro) directly below), Talk it over, one proof line and the grayscale logo row, all inside the first 390x844 screen. Dark for services and healthcare, light for case studies and posts.
 
 ### 6.2 Content + Image Sections
 
@@ -464,10 +216,9 @@ This section contains the full HTML template and class reference for every DS we
 Live example: `public/case-studies/custom-ehr-development/index.html` lines 278-330
 
 ```html
-<section class="py-20 px-6 bg-white fade-up">
+<section class="py-20 px-6 bg-white">
     <div class="max-w-screen-xl mx-auto">
         <div class="max-w-3xl mb-12">
-            <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">Section Label</span>
             <h2 class="text-3xl md:text-4xl font-bold text-dsBlack mt-3 mb-6">
                 Section heading here
             </h2>
@@ -510,35 +261,7 @@ Technique 2: `lg:order-*` classes. Used when mobile order should be text-first b
 
 ### 6.3 Client Logo Ribbon
 
-**Standard across all pages:**
-
-```
-Section: bg-white border-t border-gray-100 py-12
-Container: max-w-screen-xl mx-auto px-6
-Layout: flex flex-wrap justify-center items-center
-No label (no "clients we serve" text)
-Each logo wrapper: px-6 md:px-8 py-4, border-r border-gray-200 (except last)
-Logo images: grayscale(100%), object-contain, per-logo max-w-[...] and responsive h-
-No opacity reduction (always 1.0)
-```
-
-**Why white background:** Provides highest contrast for grayscale logos and prevents white-cutout artifacts around transparent PNGs that appear on gray backgrounds.
-
-**Logo Content Rule:** Each page's logo ribbon MUST show the same logos as the corresponding production page on digitalscientists.com. Do NOT substitute generic logos. Download logo images from WP if they're missing locally.
-
-**Image Quality Rules:**
-- Prefer SVG logos (infinite resolution)
-- For raster logos, verify native pixel height >= display height (2.5rem = 40px)
-- If native height < 40px, cap the display height to avoid upscale blur (e.g., HD Supply at 18px native -> height: 1.125rem)
-- All logos: `object-contain` with per-logo `max-w-[...]` to prevent stretching
-- NO `opacity` reduction — use only `grayscale(100%)`
-
-**WP Block Variants** *(LEGACY — these were styled by the now-removed `ds-wp-layout.css`; applies only to un-migrated `.wp-content-legacy` pages. For new/hand-crafted pages, build the logo ribbon directly in Tailwind.)*:
-- `client-logos-new` with `.swiper .swiper-wrapper`: CSS overrides Swiper's `width: 100%` on slides with `width: auto !important; flex: 0 0 auto`
-- `client-logos-new` with `.grid.centered`: CSS overrides grid with `display: flex`
-- `client-logos` (older block): Simpler flex layout, same ribbon pattern
-- `logos-and-list`: Logo row + optional text list below
-- All variants: grayscale enforced via CSS, no opacity
+> **Moved to the website design system.** See [Logo ribbon](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-logo-ribbon). Grayscale, no label above it, standard set = the homepage logo bar.
 
 ### 6.4 Case Study Cards / Featured CS
 
@@ -702,45 +425,14 @@ Nav: prev/next buttons
 
 ### 6.16 FAQ Accordion (one standard, every page)
 
-**The only FAQ pattern on the site (Bob, 22 Oct 2026).** Native `<details>`, no JavaScript. Every FAQ uses it: service pages, healthcare pages, problem pages, location pages, AI guides and blog posts. Button accordions (`.faq-open`), gray-chevron details, plus-icon details and static Q&A card grids are all retired.
-
-**Live example:** `public/services/forward-deployed-ai-engineering/index.html` (the FAQ section).
-
-```html
-<section class="py-20 px-6">
-    <div class="max-w-3xl mx-auto">
-        <div class="mb-12 fade-up">
-            <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">Frequently Asked</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-dsBlack mt-3">Common questions about [topic].</h2>
-        </div>
-        <div class="space-y-3 max-w-3xl fade-up">
-            <details class="group border border-gray-200 rounded-xl p-6 hover:border-dsBlue transition open:border-dsBlue open:shadow-sm">
-                <summary class="flex justify-between items-center cursor-pointer list-none gap-4">
-                    <h3 class="font-bold text-dsBlack text-lg">Question text here?</h3>
-                    <svg class="w-5 h-5 text-dsBlue flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </summary>
-                <p class="text-gray-600 leading-relaxed mt-4">Answer text here.</p>
-            </details>
-            <!-- repeat for each Q&A -->
-        </div>
-    </div>
-</section>
-```
-
-**Rules:**
-- Question is an `<h3>` inside `<summary>`; one blue chevron that flips when open.
-- Open state: blue border and a light shadow (`open:border-dsBlue open:shadow-sm`).
-- The answer is one `<p>`; for several paragraphs or a list, wrap them in `<div class="text-gray-600 leading-relaxed mt-4 space-y-3">`.
-- The list sits in a `max-w-3xl` column, aligned like the section heading (centered heading, centered list).
-- Pair it with matching `FAQPage` JSON-LD (Section on schema below). The visible questions and the schema must match.
-- No `onclick`, no `.faq-open` CSS, no plus icons, no numbered prefixes, and no always-open Q&A card grids.
+> **Moved to the website design system.** See [FAQ](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-faq). `ds-faq` details and summary rows, 44px minimum, whole row clickable. Keep any FAQPage JSON-LD text identical to the visible text.
 
 ### 6.17 Services List / Tabbed Accordion
 
 **WP Class:** `services-overview` containing `services-list`
 
 ```
-Section: typically dark (#333) with white text
+Section: dark (dsBlack, never #333) with white text
 Layout (desktop): flex, nav 35% + body 65%
 Layout (mobile): stacked accordion
 
@@ -769,51 +461,7 @@ Content: p-8, title + description + optional button
 
 ### 6.19 CTA Banners
 
-**WP Class:** `featured-cta`
-
-```
-Section: py-20 px-6, background from data-bg
-Container: max-w-screen-xl mx-auto text-center
-Title: text-3xl font-bold
-Button: centered below, mt-8
-```
-
-**Hand-crafted HTML template** (from `services/blueprint/index.html`):
-
-```html
-<!-- CTA Banner — Blue background with inverted button -->
-<section class="py-20 px-6 bg-dsBlue">
-    <div class="max-w-screen-xl mx-auto text-center fade-up">
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to define what to build?</h2>
-        <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">30 minutes. No pitch. We'll help you decide
-            whether a Blueprint is the right starting point.</p>
-        <a href="../../start/?route=define-the-plan&amp;source=blueprint-cta" data-cta="primary" class="inline-flex items-center gap-2 bg-white text-dsBlue px-8 py-4 rounded-full font-medium hover:bg-dsBlack hover:text-white transition text-lg">
-            Talk it over &rarr;
-        </a>
-    </div>
-</section>
-```
-
-**CTA color variants:**
-
-| Background | Text | Button | Inline Links |
-|------------|------|--------|-------------|
-| `bg-dsBlue` | `text-white` / `text-blue-100` | `bg-white text-dsBlue hover:bg-dsBlack hover:text-white` | `text-white underline hover:no-underline` |
-| `bg-dsBlack` (use dsBlack, not off-palette #333333) | `text-white` / `text-gray-300` | `bg-dsBlue text-white hover:bg-dsBlack hover:ring-2 hover:ring-white/40` (never inverts to white) | `text-white underline` |
-| `bg-dsTeal` | `text-dsBlack` | `bg-dsBlack text-white hover:bg-dsBlue` | `text-dsBlack underline` |
-| `bg-dsLime` | `text-dsBlack` | `bg-dsBlack text-white hover:bg-dsBlue` | `text-dsBlack underline` |
-
-**Simple CTA (no body text):**
-```html
-<section class="py-20 px-6 bg-dsBlue">
-    <div class="max-w-screen-xl mx-auto text-center fade-up">
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Let's talk about your challenge</h2>
-        <a href="../../start/" data-cta="primary" class="inline-flex items-center gap-2 bg-white text-dsBlue px-8 py-4 rounded-full font-medium hover:bg-dsBlack hover:text-white transition text-lg">
-            Talk it over &rarr;
-        </a>
-    </div>
-</section>
-```
+> **Moved to the website design system.** See [Closing form](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-closing-form). Decision 3: every page closes with the dark "Tell us what you're trying to do" form, exactly once, last before the footer. Headline and proof vary by topic; fields never change. No other closing banners.
 
 ### 6.20 Next Page Navigation
 
@@ -834,8 +482,7 @@ The modern pattern replaces the WP single-link nav with a 3-card grid pointing t
 <!-- What's Next — Related pages navigation -->
 <section class="py-20 px-6">
     <div class="max-w-screen-xl mx-auto">
-        <div class="fade-up max-w-2xl mb-12">
-            <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">What's Next</span>
+        <div class="max-w-2xl mb-12">
             <h2 class="text-3xl md:text-4xl font-bold text-dsBlack mt-3">
                 After scheduling, where do you go?
             </h2>
@@ -843,19 +490,19 @@ The modern pattern replaces the WP single-link nav with a 3-card grid pointing t
 
         <div class="grid md:grid-cols-3 gap-6">
             <a href="../documentation-automation/" class="group border border-gray-200 rounded-xl p-6 hover:border-dsBlue transition">
-                <span class="text-xs text-dsBlue font-medium uppercase tracking-wider">Fastest Payback</span>
+                <span class="text-sm font-semibold text-dsBlue">Fastest Payback</span>
                 <h3 class="font-bold text-dsBlack mt-2 mb-2 group-hover:text-dsBlue transition">AI Documentation Automation</h3>
                 <p class="text-gray-500 text-sm">Now that you have more visits, reduce documentation burden. 45->5 min per visit.</p>
             </a>
 
             <a href="../back-office-agents/" class="group border border-gray-200 rounded-xl p-6 hover:border-dsBlue transition">
-                <span class="text-xs text-dsBlue font-medium uppercase tracking-wider">Highest ROI</span>
+                <span class="text-sm font-semibold text-dsBlue">Highest ROI</span>
                 <h3 class="font-bold text-dsBlack mt-2 mb-2 group-hover:text-dsBlue transition">Intelligent Back-Office Agents</h3>
                 <p class="text-gray-500 text-sm">Scheduling proven? Apply AI to revenue cycle. 200-300 bps EBITDA improvement.</p>
             </a>
 
             <a href="../virtual-care-assistants/" class="group border border-gray-200 rounded-xl p-6 hover:border-dsBlue transition">
-                <span class="text-xs text-dsBlue font-medium uppercase tracking-wider">Proven at Scale</span>
+                <span class="text-sm font-semibold text-dsBlue">Proven at Scale</span>
                 <h3 class="font-bold text-dsBlack mt-2 mb-2 group-hover:text-dsBlue transition">Virtual Care Assistants</h3>
                 <p class="text-gray-500 text-sm">Extend clinical capacity without more headcount. 3x patients per nurse.</p>
             </a>
@@ -900,12 +547,11 @@ Right: numbered items (01, 02, 03...)
 ```html
 <section class="py-20 px-6">
     <div class="max-w-screen-xl mx-auto">
-        <div class="max-w-3xl mb-12 fade-up">
-            <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">What You Get</span>
+        <div class="max-w-3xl mb-12">
             <h2 class="text-3xl md:text-4xl font-bold text-dsBlack mt-3 mb-4">Five deliverables. A complete product plan.</h2>
             <p class="text-gray-600">Everything an engineering team needs to start building with confidence.</p>
         </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 fade-up">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div class="border border-gray-200 rounded-xl p-6 hover:border-dsBlue hover:shadow-sm transition flex flex-col">
                 <div class="w-12 h-12 bg-dsBlue text-white rounded-xl flex items-center justify-center mb-4">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -945,17 +591,16 @@ A horizontal numbered-phase pattern used on service pages. Each phase gets a num
 ```html
 <section class="py-20 px-6 bg-dsGray">
     <div class="max-w-screen-xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
-            <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">How It Works</span>
+        <div class="text-center max-w-3xl mx-auto mb-16">
             <h2 class="text-3xl md:text-4xl font-bold text-dsBlack mt-3 mb-4">Four phases. Eight weeks. A complete plan.</h2>
             <p class="text-gray-600">Each phase builds on the last, with regular checkpoints.</p>
         </div>
-        <div class="relative fade-up">
+        <div class="relative">
             <!-- Horizontal connector line (hidden on mobile) -->
             <div class="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-dsBlue/20"></div>
             <div class="grid md:grid-cols-4 gap-8">
                 <div class="text-center relative">
-                    <div class="w-16 h-16 bg-dsBlue text-white rounded-full flex items-center justify-center mx-auto mb-4 text-sm font-bold font-mono relative z-10">1-2</div>
+                    <div class="w-16 h-16 bg-dsBlue text-white rounded-full flex items-center justify-center mx-auto mb-4 text-sm font-bold relative z-10">1-2</div>
                     <h3 class="text-lg font-bold text-dsBlack mb-2">Research &amp; Discovery</h3>
                     <p class="text-dsBlue font-semibold text-sm mb-2">Weeks 1&ndash;2</p>
                     <p class="text-gray-500 text-sm">User interviews, stakeholder workshops, competitive analysis.</p>
@@ -968,7 +613,7 @@ A horizontal numbered-phase pattern used on service pages. Each phase gets a num
 ```
 
 **Key elements:**
-- Circle badge: `w-16 h-16 bg-dsBlue text-white rounded-full` with `font-mono` for numbers
+- Circle badge: `w-16 h-16 bg-dsBlue text-white rounded-full`, numbers in Inter (Roboto Mono is for code only, never step numbers)
 - Connector line: `hidden md:block absolute top-8` positioned to align with circle centers
 - `relative z-10` on circles so they appear above the connector line
 - Phase label (e.g., "Weeks 1-2"): `text-dsBlue font-semibold text-sm`
@@ -994,7 +639,6 @@ Each component pattern maps to specific live pages. Use these as copy-from sourc
 | What's Next navigation (Section 6.20) | `healthcare/ai-agents/intelligent-scheduling/index.html` | Hand-crafted |
 | Benefits & deliverables (Section 6.21) | `services/blueprint/index.html` | Hand-crafted |
 | Process timeline (Section 6.23) | `services/blueprint/index.html` | Hand-crafted |
-| Dark section #333 (Section 9) | `services/blueprint/index.html` | Hand-crafted |
 | Related Work cards | `case-studies/custom-ehr-development/index.html` | Hand-crafted |
 | Tab switching (Section 10.3) | `healthcare/capabilities/ai-integration/index.html` | WP-restyled |
 | Header dropdowns (Section 6.25) | `includes/nav.html` + `ds-nav.css` | Shared include |
@@ -1010,11 +654,11 @@ Services and Healthcare use one shared dropdown component (Bob's "Option 1", 9 N
 - Panel: `.ds-services-inner.ds-dd` / `.ds-healthcare-inner.ds-dd`, 560px wide (`max-width: calc(100vw - 32px)`), no inner padding.
 - `.ds-dd-grid`: main column + 190px side column.
 - `.ds-dd-item`: 30px icon tile (`.ds-dd-ic`, dsBlue stroke icon on `#eef1ff`), a 15px semibold title and a 13px gray one-line description. Hover: `#f4f6ff` background, title turns dsBlue.
-- `.ds-dd-side`: `#f5f5f5` column with a Roboto Mono eyebrow (`.ds-dd-k`: "More" in Services, "Popular" in Healthcare) and plain 14px links.
+- `.ds-dd-side`: `#f5f5f5` column with a short heading (`.ds-dd-k`: "More" in Services, "Popular" in Healthcare) and plain 14px links. The heading follows the label rule: sentence case, normal tracking, no monospace (decision 6).
 - `.ds-dd-foot`: overview link (`.ds-dd-more`: "All services →" / "Case studies →") and the primary CTA (`.ds-dd-cta`, dsBlue pill, hover dsBlack, "Talk it over →", `data-cta="primary"`).
 - Services order: Build with Us, Blueprint, Minimum viable product, Full build, Production support.
 - Mobile mirrors each menu as an accordion: item titles, then an `<h5>` eyebrow and the side links. Keep desktop and mobile in sync.
-- The header button (`.ds-contact-btn`) reads "Get Started" (Bob, 10 Nov 2026: keep it for now).
+- The header button (`.ds-contact-btn`) reads "Talk it over", like every contact action (decision 4). The phone menu moves to five expanding groups with Talk it over pinned at the bottom (decision 13, [Phone menu](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-phone-menu)).
 
 ```html
 <div class="ds-services-inner ds-dd">
@@ -1041,39 +685,17 @@ Services and Healthcare use one shared dropdown component (Bob's "Option 1", 9 N
 
 ### 6.26 Comparison Tables
 
-When a table compares provider types, the Digital Scientists row is a solid dsBlue band with white text. Compare categories, never named firms, and say so in a note under the table.
-
-```html
-<div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
-  <table class="w-full text-base border-collapse">
-    <thead class="bg-dsBlack"><tr>
-      <th scope="col" class="text-left font-semibold text-white px-5 py-4">Provider type</th>
-      <th scope="col" class="text-left font-semibold text-white px-5 py-4">Speed</th>
-    </tr></thead>
-    <tbody>
-      <tr class="border-b border-gray-200 last:border-0">
-        <td class="align-top px-5 py-4 text-gray-700 font-semibold text-dsBlack">Strategy firms</td>
-        <td class="align-top px-5 py-4 text-gray-700">Months, then a handoff</td>
-      </tr>
-      <tr class="bg-dsBlue">
-        <td class="align-top px-5 py-4 text-white font-bold">Digital Scientists</td>
-        <td class="align-top px-5 py-4 text-white font-medium"><strong>Working software in two weeks</strong></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<p class="text-sm text-gray-500 mt-3">Categories, not ratings of any one firm.</p>
-```
+> **Moved to the website design system.** See [Table](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-table). Every table is `ds-table` and stacks into a card per row under 640px (decision 8). When a table compares provider types, compare categories, never named firms, and say so in a note under the table.
 
 ### 6.27 "In healthcare" Cross-Link Strip
 
-General service pages link to their healthcare counterparts with a thin strip just above the closing CTA band. Mark it with `hc-crosslink` comments so it can be found and updated site-wide. One eyebrow label, then descriptive links. Anchor text is the target page's main phrase, never "learn more" or "click here".
+General service pages link to their healthcare counterparts with a thin strip just above the closing form. Mark it with `hc-crosslink` comments so it can be found and updated site-wide. One label in the system's label style (`ds-label`: sentence case, normal tracking, no uppercase), then descriptive links. Anchor text is the target page's main phrase, never "learn more" or "click here".
 
 ```html
 <!-- hc-crosslink:start -->
 <section class="py-10 px-6 bg-white border-t border-gray-100" aria-label="In healthcare">
     <div class="max-w-screen-xl mx-auto flex flex-wrap items-center gap-x-8 gap-y-3">
-        <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">In healthcare</span>
+        <span class="ds-label">In healthcare</span>
         <a href="../healthcare/integrations/" class="inline-flex items-center gap-1 font-semibold text-dsBlack hover:text-dsBlue">Healthcare integrations &rarr;</a>
         <a href="../healthcare/domains/ehr-integrations/" class="inline-flex items-center gap-1 font-semibold text-dsBlack hover:text-dsBlue">EHR integration &rarr;</a>
     </div>
@@ -1085,19 +707,7 @@ General service pages link to their healthcare counterparts with a thin strip ju
 
 ## 7. Spacing Constants
 
-| Context | Value | Notes |
-|---------|-------|-------|
-| Section vertical padding | `5rem` (80px) | py-20 |
-| Section horizontal padding | `1.5rem` (24px) | px-6 |
-| Hero top padding | `pt-32` (128px) | Accounts for fixed nav |
-| Content max-width | `1280px` | max-w-screen-xl |
-| Grid gap (cards) | `1.5rem` (24px) | gap-6 |
-| Grid gap (layout columns) | `3rem` (48px) | gap-12 |
-| Card internal padding | `1.5rem` (24px) | p-6 |
-| Testimonial card padding | `2rem` (32px) | p-8 |
-| Label to heading | `0.75rem` (12px) | mt-3 or mb-3 |
-| Heading to text | `0.75rem-1.5rem` | mb-3 to mb-6 |
-| Content to CTA | `2rem` (32px) | mb-8 or mt-8 |
+> **Moved to the website design system.** See [Spacing, radius, breakpoints](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#spacing-radius-breakpoints).
 
 ---
 
@@ -1154,80 +764,13 @@ Not every image should be `w-full`. Size images according to their content type 
 
 ## 9. Dark Section Implementation
 
-See `brand-guide.md` for brand-level color pairing rules.
-
-### When `data-bg="#333"` or `bg-[#333333]`:
-
-> **Off-palette:** `#333333` is not a brand token. For new/dark sections use `bg-dsBlack` (#050505). This section documents the legacy charcoal pattern for pages that still use it.
-
-- Background: `#333333`
-- Text color: `#ffffff`
-- Heading color: `#ffffff`
-- Body text: `rgba(255,255,255,0.8)`
-- Borders: `rgba(255,255,255,0.2)` or `#4d4d4d` (NOT gray-200)
-- Buttons: `btn--light` (white bg, dark text) or white outline
-- Links: `#ffffff` with underline on hover
-- Dividers: preserve inline `#4d4d4d` color
-
-**Hand-crafted dark section template** (from `services/blueprint/index.html` — "Who It's For"):
-
-```html
-<section class="py-20 px-6 bg-[#333333]">
-    <div class="max-w-screen-xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-12 fade-up">
-            <span class="text-xs font-medium text-dsTeal uppercase tracking-wider">Who It's For</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mt-3 mb-4">This is right for you if&hellip;</h2>
-            <p class="text-gray-300">The Blueprint is designed for organizations that need a complete,
-                defensible plan before committing to a production build.</p>
-        </div>
-        <div class="grid md:grid-cols-3 gap-6 fade-up">
-            <div class="bg-white/10 backdrop-blur rounded-xl p-8 border border-white/10 hover:border-dsTeal transition">
-                <div class="w-12 h-12 bg-dsTeal/20 rounded-xl flex items-center justify-center mb-5">
-                    <svg class="w-6 h-6 text-dsTeal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-                    </svg>
-                </div>
-                <h3 class="font-bold text-white text-lg mb-3">Card title here</h3>
-                <p class="text-gray-300 text-sm leading-relaxed">Card body text. Note text-gray-300 (not gray-500/600
-                    which are too dark on #333 backgrounds).</p>
-            </div>
-            <!-- repeat card pattern for each item -->
-        </div>
-    </div>
-</section>
-```
-
-**Dark section card pattern — key differences from light sections:**
-
-| Element | Light Section | Dark Section (#333) |
-|---------|--------------|-------------------|
-| Card background | `bg-white` or none | `bg-white/10 backdrop-blur` |
-| Card border | `border-gray-200` | `border-white/10` |
-| Card hover | `hover:border-dsBlue` | `hover:border-dsTeal` |
-| Icon badge bg | `bg-dsBlue` | `bg-dsTeal/20` |
-| Icon color | `text-white` | `text-dsTeal` |
-| Heading | `text-dsBlack` | `text-white` |
-| Body text | `text-gray-600` | `text-gray-300` |
-| Label | `text-dsBlue` | `text-dsTeal` |
-
-### When `data-bg="#304fff"` (dsBlue):
-- Text: `#ffffff`
-- Buttons: white bg or white border
-- Links: `#ffffff`
-- See Section 6.19 CTA Banners for the full dsBlue section template
-
-### When `data-bg="#26d9c4"` (dsTeal):
-- Text: `#050505` (dsBlack)
-- Buttons: dark variants
-
-### When `data-bg="#d1f259"` (dsLime):
-- Text: `#050505` (dsBlack)
-- Buttons: dark variants
+> **Moved to the website design system.** See [Theme: dark](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#theme-dark). Dark grounds are dsBlack (#050505) only; charcoal #333 bands are retired. Headings white, body dsOnDark, labels and text links dsTeal (decision 7), primary button dsBlue with a white hover, proof rule dsLime.
 
 ---
 
 ## 10. Interactive Components
+
+> Legacy pages only. New work uses the design system components ([FAQ](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-faq), phone menu, link bar).
 
 ### 10.1 Swiper Carousels
 
@@ -1268,47 +811,13 @@ Selector: `.guttenberg-block:not(.spacer-new)` inside `.wp-content-legacy`
 
 ## 11. Animation
 
-### Fade-Up
-
-```css
-.fade-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-```
-
-### IntersectionObserver Configuration
-
-- **Threshold:** 0.1
-- **Root margin:** `0px 0px -50px 0px`
-- **Duration:** 0.6s ease
-- **WP elements:** `.inview` and `[data-aos]` classes get same treatment
-- **Applied to:** `.fade-up`, `.inview`, `[data-aos]`
+> **Moved to the website design system.** See [Motion](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#motion). Decision 11: no scroll fade-ins on text (`fade-up` and similar); at most one purposeful moment per page; feedback motion for user actions is fine; all motion off under prefers-reduced-motion.
 
 ---
 
 ## 12. Responsive Breakpoints
 
-| Breakpoint | Tailwind | Grid Behavior |
-|------------|----------|---------------|
-| < 640px | (mobile) | 1 column, reduced typography |
-| 640px | sm: | Minor adjustments |
-| 768px | md: | 2-3 column grids, tablet typography |
-| 1024px | lg: | Full grid layouts (2-5 cols) |
-| 1280px | xl: | Content max-width reached |
-
-### Mobile-Specific Rules
-- Hero grids: stack to single column
-- Card grids: 1 column (2 at md:)
-- Nav: hamburger menu
-- Section padding: reduced (py-12 vs py-20)
-- h1: 2.25rem, h2: 1.75rem
+> **Moved to the website design system.** See [Spacing, radius, breakpoints](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#spacing-radius-breakpoints). Phone layout is under 640px, where tables stack. Tap targets are 44px minimum.
 
 ---
 
@@ -1354,6 +863,8 @@ Security headers and cache policy are also defined in `netlify.toml` — see Sec
 
 ## 14. Case Study Page Patterns
 
+> Case studies use the light compact hero, the "Who we are" box after the first two paragraphs, and the closing form (decisions 1 to 3). See the [website design system](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/) for those components; the patterns below cover the body.
+
 ### 14.1 JTBD Section
 
 **Purpose:** A standardized component for displaying the user's "Jobs To Be Done" in case studies. Use when the original WP case study or engagement materials include JTBD content. Placed as a sub-section within the Challenge section (after challenge cards), preserving alternating backgrounds.
@@ -1361,8 +872,8 @@ Security headers and cache policy are also defined in `netlify.toml` — see Sec
 **Pattern:**
 ```
 Location: Inside the Challenge section, after challenge cards
-Wrapper: mt-16 fade-up
-Label: text-xs font-medium text-dsBlue uppercase tracking-wider — "Jobs To Be Done"
+Wrapper: mt-16
+No section label (labels only in the hero and on navigation aids, decision 6)
 Heading: h3 text-2xl md:text-3xl font-bold text-dsBlack mt-3 mb-8
 Grid: grid md:grid-cols-2 gap-4
 
@@ -1376,8 +887,7 @@ Each JTBD item:
 
 ```html
 <!-- Jobs To Be Done -->
-<div class="mt-16 fade-up">
-    <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">Jobs To Be Done</span>
+<div class="mt-16">
     <h3 class="text-2xl md:text-3xl font-bold text-dsBlack mt-3 mb-8">
         What [user role] needed to accomplish
     </h3>
@@ -1401,86 +911,7 @@ Each JTBD item:
 
 ### 14.2 Hero Section
 
-**Purpose:** Standardized hero pattern for all hand-crafted case study pages. Distinct from the healthcare.html hero (which includes CTA buttons and a stats row).
-
-**Layout:**
-```
-Background: bg-white (always)
-Wrapper: <header class="pt-32 pb-16 px-6">
-Container: max-w-screen-xl mx-auto
-Grid: grid lg:grid-cols-2 gap-12 items-center
-Mobile: stacks to single column (content above, image below)
-```
-
-**Left Column — Content:**
-```
-1. Label: inline-flex items-center gap-2 text-sm text-dsBlue font-medium mb-6
-   - Blue dot: <span class="w-1.5 h-1.5 bg-dsBlue rounded-full"></span>
-   - Text: "Case Study" (always)
-
-2. Heading (h1): text-4xl md:text-5xl lg:text-6xl font-bold text-dsBlack mb-4 leading-tight
-   - MUST be outcome-focused (describes the project result)
-   - NOT the client name — the client name belongs in the Overview sidebar
-
-3. Subtitle: text-xl text-gray-600 mb-6
-   - Single paragraph, 1-2 sentences
-   - Provides context: who the client is and what the engagement delivered
-
-4. Tech Tags: flex flex-wrap gap-2
-   - Each tag: text-xs font-medium text-dsBlue bg-dsBlue/5 px-3 py-1 rounded-full
-   - 3-5 tags typical (technologies, platforms, or service areas)
-   - NO CTA buttons in the hero
-```
-
-**Right Column — Image sizing by content type:**
-
-| Content Type | Classes | Notes |
-|---|---|---|
-| Landscape screenshot / dashboard | `rounded-2xl shadow-xl w-full` | Fills the column |
-| Portrait app mockup / phone | `max-w-xs md:max-w-sm h-auto rounded-2xl shadow-xl` | Centered with `flex items-center justify-center` on wrapper |
-| Product photo / composite | `w-full h-auto rounded-2xl shadow-xl` | Let natural aspect ratio dictate |
-| Transparent PNG (app icon, device) | `max-w-xs md:max-w-sm h-auto` | No shadow, no background wrapper |
-
-**General image wrapper:** `<div class="relative flex justify-center">`
-
-**What NOT to include in the hero:**
-- **No CTA buttons** — CTAs go in the final section (bg-dsBlue)
-- **No stats row** — Impact stats get their own section (bg-dsBlue, after Overview)
-- **No client logo** — Logo goes in the Overview sidebar card
-
-**HTML Template:**
-
-```html
-<header class="pt-32 pb-16 px-6">
-    <div class="max-w-screen-xl mx-auto">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-                <div class="inline-flex items-center gap-2 text-sm text-dsBlue font-medium mb-6">
-                    <span class="w-1.5 h-1.5 bg-dsBlue rounded-full"></span>
-                    Case Study
-                </div>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-dsBlack mb-4 leading-tight">
-                    Outcome-focused title here
-                </h1>
-                <p class="text-xl text-gray-600 mb-6">
-                    Brief context about the client and what was delivered.
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="text-xs font-medium text-dsBlue bg-dsBlue/5 px-3 py-1 rounded-full">Tech 1</span>
-                    <span class="text-xs font-medium text-dsBlue bg-dsBlue/5 px-3 py-1 rounded-full">Tech 2</span>
-                    <span class="text-xs font-medium text-dsBlue bg-dsBlue/5 px-3 py-1 rounded-full">Tech 3</span>
-                </div>
-            </div>
-            <div class="relative flex justify-center">
-                <!-- Landscape screenshot -->
-                <img src="..." alt="..." class="rounded-2xl shadow-xl w-full">
-                <!-- OR portrait app mockup -->
-                <img src="..." alt="..." class="max-w-xs md:max-w-sm h-auto rounded-2xl shadow-xl">
-            </div>
-        </div>
-    </div>
-</header>
-```
+> **Moved to the website design system.** See [Compact hero, light](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-hero-light). Case studies use the light compact hero with one page-type label such as "Case study · Home health". The "Who we are" box goes after the first two paragraphs (decision 2, [Who we are box](https://bobklein.github.io/ds-brand-guide/docs/web-design-system/#component-who-we-are)).
 
 ### 14.3 Overview + Sidebar
 
@@ -1511,18 +942,17 @@ Do NOT add extra fields (Point of Contact, Platform, Integrations, Status, Timel
 
 **Visual Style:**
 - Card: `bg-white rounded-xl p-6 border border-gray-200 h-fit`
-- Label: `text-xs font-medium text-dsBlue uppercase tracking-wider mb-1`
+- Label: `text-sm font-semibold text-dsBlue mb-1`
 - Value: `text-gray-600 text-sm`
 - Field spacing: each field in a `div` with `mb-4` (last field has no `mb-4`)
 
 **HTML Template:**
 
 ```html
-<section class="py-20 px-6 bg-dsGray fade-up">
+<section class="py-20 px-6 bg-dsGray">
     <div class="max-w-screen-xl mx-auto">
         <div class="grid lg:grid-cols-3 gap-12">
             <div class="lg:col-span-2">
-                <span class="text-xs font-medium text-dsBlue uppercase tracking-wider">Overview</span>
                 <h2 class="text-3xl md:text-4xl font-bold text-dsBlack mt-3 mb-6">
                     Section heading here
                 </h2>
@@ -1535,19 +965,19 @@ Do NOT add extra fields (Point of Contact, Platform, Integrations, Status, Timel
                     <img src="images/client-logo.png" alt="Client Name logo" class="h-16 w-auto">
                 </div>
                 <div class="mb-4">
-                    <p class="text-xs font-medium text-dsBlue uppercase tracking-wider mb-1">Client</p>
+                    <p class="text-sm font-semibold text-dsBlue mb-1">Client</p>
                     <p class="text-gray-600 text-sm">Client Name</p>
                 </div>
                 <div class="mb-4">
-                    <p class="text-xs font-medium text-dsBlue uppercase tracking-wider mb-1">Industry</p>
+                    <p class="text-sm font-semibold text-dsBlue mb-1">Industry</p>
                     <p class="text-gray-600 text-sm">Industry</p>
                 </div>
                 <div class="mb-4">
-                    <p class="text-xs font-medium text-dsBlue uppercase tracking-wider mb-1">Services</p>
+                    <p class="text-sm font-semibold text-dsBlue mb-1">Services</p>
                     <p class="text-gray-600 text-sm">Service 1, Service 2, Service 3</p>
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-dsBlue uppercase tracking-wider mb-1">Engagement</p>
+                    <p class="text-sm font-semibold text-dsBlue mb-1">Engagement</p>
                     <p class="text-gray-600 text-sm">Start - End</p>
                 </div>
             </div>
@@ -1594,7 +1024,7 @@ Attribution: flex items-center justify-center gap-4
 **HTML Template:**
 
 ```html
-<section class="py-16 px-6 bg-white fade-up">
+<section class="py-16 px-6 bg-white">
     <div class="max-w-3xl mx-auto text-center">
         <svg class="w-12 h-12 text-dsBlue/20 mx-auto mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
         <p class="text-xl text-gray-700 italic mb-8 leading-relaxed">
@@ -2092,6 +1522,7 @@ The following rules are non-negotiable. Each was learned by breaking things in p
 
 ## Revision History
 
+- 2026-12-19: v1.4: website styling moved to the generated website design system (`docs/web-design-system/`, from the site repo). §2 type scale, §3, §4, §5, §6.1, §6.3, §6.16, §6.19, §6.26, §7, §9, §11, §12 and §14.2 now point there. "Get Started" retired; labels sentence case.
 - 2026-11-10: v1.3 — Synced to the live site after the healthcare rebuild: "Talk it over" as the one primary label; thin normal-case outline buttons; no white inversion on dark bands; header dropdowns (§6.25); comparison-table DS row (§6.26); "In healthcare" strip (§6.27); image content rules (§8.3); nav-card labels on brand tokens.
 - 2026-05-22: v1.2 — Rewrote §17 as an overview of the full attribution stack (Formspree, Pipedrive Leads with 8 custom fields, GA4, PostHog, StatCounter, Google Ads offline conversion loop, daily morning brief). Implementation details moved to companion file `analytics-attribution.md`.
 - 2026-03-16: v1.1 — Added §17 Forms & CRM Integration (Formspree, Pipedrive Scheduler, Google Calendar, UTM attribution)

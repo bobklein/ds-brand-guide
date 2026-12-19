@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!-- Generated from digitalscientists.com docs/design-system/export at a0b4bfc1a69e4acf4f61414d9acd1843677998e3; do not edit by hand. -->
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Website design system | Digital Scientists brand guide</title>
+<style>
+:root{--blue:#304FFF;--teal:#26D9C4;--lime:#D1F259;--black:#050505;--gray:#F5F5F5;--ink:#374151;--muted:#4B5563;--line:#E5E7EB}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;font-size:1.0625rem;line-height:1.6}
+a{color:var(--blue)}
+header.top{background:var(--black);color:#fff;padding:2.5rem 1.5rem}
+header.top .in,main{max-width:64rem;margin:0 auto}
+header.top h1{margin:0;color:#fff;font-size:2.25rem;line-height:1.1;letter-spacing:-.02em}
+header.top p{color:#D1D5DB;margin:.75rem 0 0;max-width:46rem}
+header.top a{color:var(--teal)}
+header.top code{background:rgba(255,255,255,.12);color:#fff}
+.stamp{margin-top:1rem;padding-left:.75rem;border-left:3px solid var(--lime);font-size:.9375rem;color:#D1D5DB}
+nav.toc{border-bottom:1px solid var(--line);padding:.5rem 1.5rem;position:sticky;top:0;background:#fff;z-index:5}
+nav.toc .in{max-width:64rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+nav.toc a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:.9375rem;font-weight:500}
+nav.toc a:hover{color:var(--blue)}
+main{padding:1rem 1.5rem 4rem}
+h1,h2,h3,h4{color:var(--black);letter-spacing:-.02em;line-height:1.2}
+h2{font-size:1.875rem;margin:3rem 0 1rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.375rem;margin:2rem 0 .75rem}
+h4{font-size:1.125rem;margin:1.5rem 0 .5rem}
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem .75rem;border-bottom:1px solid var(--line)}
+th{color:var(--black);border-bottom:2px solid var(--black)}
+code{font-family:"Roboto Mono",ui-monospace,monospace;font-size:.875em;background:var(--gray);padding:.1em .35em;border-radius:.25rem}
+pre{background:var(--black);color:#D1D5DB;padding:1rem;border-radius:.75rem;overflow-x:auto;font-size:.8125rem;line-height:1.5}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1rem 0;padding:.25rem 0 .25rem .9rem;border-left:3px solid var(--blue);color:var(--muted)}
+.component{margin-top:2.5rem}
+.preview{margin:1rem 0;border:1px solid var(--line);border-radius:.75rem;overflow:hidden}
+.preview iframe{display:block;width:100%;height:480px;border:0;background:#fff}
+.preview .bar{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .9rem;border-top:1px solid var(--line);font-size:.9375rem;background:var(--gray)}
+.preview .bar a{display:inline-flex;align-items:center;min-height:44px}
+.files li{margin:.25rem 0}
+@media (max-width:639px){header.top h1{font-size:1.875rem}h2{font-size:1.5rem}}
+</style></head>
+<body>
+<header class="top"><div class="in">
+<p><a href="../../">Brand guide</a> / Website design system</p>
+<h1>Website design system</h1>
+<p>How digitalscientists.com looks and behaves: tokens, components with their rules, Bob's 14 decisions, imagery by section, motion and search rules. The site repo is the source of truth; this page is copied from it and wins over any older website guidance elsewhere in the brand guide. Logo, voice, palette and image generation rules for other media stay in the main guide.</p>
+<p class="stamp">Generated from digitalscientists.com docs/design-system/export at a0b4bfc1a69e4acf4f61414d9acd1843677998e3; do not edit by hand. Site commit <code>a0b4bfc1a</code>.</p>
+</div></header>
+<nav class="toc" aria-label="On this page"><div class="in">
+<a href="#palette">Palette</a><a href="#type">Type</a><a href="#spacing-radius-breakpoints">Spacing</a><a href="#bob-s-14-decisions">14 decisions</a><a href="#imagery-by-section">Imagery</a><a href="#motion">Motion</a><a href="#search-rules-hard">Search rules</a><a href="#components">Components</a><a href="#files">Files</a>
+</div></nav>
+<main>
+<p>Source of truth: the site repo, <code>site/design-system/</code> (tokens.json, components.json, rules.json). Bob's 14 decisions, 19 Dec 2026. The live site wins over the brand guide where they disagree, except where a decision changes it.</p>
+<h2 id="palette">Palette</h2>
+<p>Palette only.</p>
+<div class="tw"><table><thead><tr><th>Name</th><th>Value</th><th>Use</th></tr></thead><tbody><tr><td>dsBlue</td><td><code>#304FFF</code></td><td>buttons; text and links on white or dsGray</td></tr><tr><td>dsTeal</td><td><code>#26D9C4</code></td><td>labels and text links on dsBlack</td></tr><tr><td>dsLime</td><td><code>#D1F259</code></td><td>proof rule on dark grounds; highlight, never text on white</td></tr><tr><td>dsBlack</td><td><code>#050505</code></td><td>headings and text on light; dark bands</td></tr><tr><td>white</td><td><code>#FFFFFF</code></td><td>page ground; text on dark</td></tr><tr><td>dsGray</td><td><code>#F5F5F5</code></td><td>alternate section ground</td></tr></tbody></table></div>
+<h3 id="neutrals-aa-only">Neutrals (AA only)</h3>
+<div class="tw"><table><thead><tr><th>Name</th><th>Value</th><th>Use</th></tr></thead><tbody><tr><td>dsInk</td><td><code>#374151</code></td><td>body text on white or dsGray (10.31 on white, 9.45 on dsGray)</td></tr><tr><td>dsInkMuted</td><td><code>#4B5563</code></td><td>secondary text on white or dsGray (7.56 on white, 6.93 on dsGray)</td></tr><tr><td>dsOnDark</td><td><code>#D1D5DB</code></td><td>body text on dsBlack (13.83 on dsBlack)</td></tr><tr><td>dsOnDarkMuted</td><td><code>#9CA3AF</code></td><td>secondary text on dsBlack (8.03 on dsBlack)</td></tr><tr><td>dsLine</td><td><code>#E5E7EB</code></td><td>hairlines, card borders (not text)</td></tr><tr><td>dsLineStrong</td><td><code>#9CA3AF</code></td><td>form field borders (not text on light grounds)</td></tr></tbody></table></div>
+<h3 id="theme-light">Theme: light</h3>
+<div class="tw"><table><thead><tr><th>Role</th><th>Value</th><th>Use</th></tr></thead><tbody><tr><td>background</td><td><code>#FFFFFF</code></td><td>page ground</td></tr><tr><td>surface</td><td><code>#F5F5F5</code></td><td>alternate sections</td></tr><tr><td>heading</td><td><code>#050505</code></td><td>headings, stat numbers</td></tr><tr><td>text</td><td><code>#374151</code></td><td>body text</td></tr><tr><td>text-muted</td><td><code>#4B5563</code></td><td>secondary text</td></tr><tr><td>accent</td><td><code>#304FFF</code></td><td>primary button, labels</td></tr><tr><td>link</td><td><code>#304FFF</code></td><td>text links</td></tr><tr><td>button-bg</td><td><code>#304FFF</code></td><td>primary button</td></tr><tr><td>button-bg-hover</td><td><code>#050505</code></td><td>primary button hover</td></tr><tr><td>button-text</td><td><code>#FFFFFF</code></td><td>primary button text</td></tr><tr><td>line</td><td><code>#E5E7EB</code></td><td>hairlines, card borders</td></tr></tbody></table></div>
+<h3 id="theme-dark">Theme: dark</h3>
+<div class="tw"><table><thead><tr><th>Role</th><th>Value</th><th>Use</th></tr></thead><tbody><tr><td>background</td><td><code>#050505</code></td><td>dark bands, dark hero, who-we-are box, closing form</td></tr><tr><td>heading</td><td><code>#FFFFFF</code></td><td>headings</td></tr><tr><td>text</td><td><code>#D1D5DB</code></td><td>body text</td></tr><tr><td>text-muted</td><td><code>#9CA3AF</code></td><td>secondary text</td></tr><tr><td>accent</td><td><code>#26D9C4</code></td><td>labels</td></tr><tr><td>link</td><td><code>#26D9C4</code></td><td>text links</td></tr><tr><td>button-bg</td><td><code>#304FFF</code></td><td>primary button</td></tr><tr><td>button-bg-hover</td><td><code>#FFFFFF</code></td><td>primary button hover (text turns dsBlack)</td></tr><tr><td>button-text</td><td><code>#FFFFFF</code></td><td>primary button text</td></tr><tr><td>proof-rule</td><td><code>#D1F259</code></td><td>left rule on proof lines</td></tr></tbody></table></div>
+<h2 id="type">Type</h2>
+<ul><li>Inter, self-hosted in public/fonts. Roboto Mono only for code, never labels or step numbers.</li><li>Headings letter-spacing -0.02em.</li><li>Body 1.125rem / 1.6 on desktop; never under 16px on phones; nothing under 13px.</li></ul>
+<div class="tw"><table><thead><tr><th>Token</th><th>Phone / desktop</th><th>Use</th></tr></thead><tbody><tr><td>font-sans</td><td><code>Inter, system-ui, sans-serif</code></td><td>everything</td></tr><tr><td>font-mono</td><td><code>Roboto Mono, monospace</code></td><td>code only, never labels</td></tr><tr><td>heading-tracking</td><td><code>-0.02em</code></td><td>h1 to h3</td></tr><tr><td>display</td><td>2.25rem / 3.75rem, lh 1.1, 700</td><td>display text</td></tr><tr><td>heroCompact</td><td>2rem / 3rem, lh 1.1, 700</td><td>heroCompact text</td></tr><tr><td>h2</td><td>1.875rem / 2.25rem, lh 1.15, 700</td><td>h2 text</td></tr><tr><td>h3</td><td>1.25rem / 1.5rem, lh 1.25, 600</td><td>h3 text</td></tr><tr><td>lead</td><td>1.125rem / 1.25rem, lh 1.55, 400</td><td>lead text</td></tr><tr><td>body</td><td>1.0625rem / 1.125rem, lh 1.6, 400</td><td>body text</td></tr><tr><td>small</td><td>0.9375rem / 0.9375rem, lh 1.5, 400</td><td>small text</td></tr><tr><td>label</td><td>0.9375rem / 0.9375rem, lh 1.4, 600</td><td>label text</td></tr><tr><td>stat</td><td>2.5rem / 3.5rem, lh 1, 800</td><td>stat text</td></tr><tr><td>min</td><td>0.8125rem / 0.8125rem</td><td>minimum size</td></tr></tbody></table></div>
+<h2 id="spacing-radius-breakpoints">Spacing, radius, breakpoints</h2>
+<div class="tw"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody><tr><td>sectionY</td><td><code>5rem</code></td><td>section padding top/bottom (py-20)</td></tr><tr><td>sectionYPhone</td><td><code>3.5rem</code></td><td>section padding on phones</td></tr><tr><td>sectionX</td><td><code>1.5rem</code></td><td>section side padding (px-6)</td></tr><tr><td>contentMax</td><td><code>80rem</code></td><td>max-w-screen-xl</td></tr><tr><td>proseMax</td><td><code>46rem</code></td><td>reading width</td></tr><tr><td>gap</td><td><code>1.5rem</code></td><td>grid gap</td></tr><tr><td>tapMin</td><td><code>44px</code></td><td>minimum tap target</td></tr><tr><td>pill</td><td><code>9999px</code></td><td>buttons</td></tr><tr><td>card</td><td><code>0.75rem</code></td><td>cards, images, table cards</td></tr><tr><td>box</td><td><code>1.25rem</code></td><td>who-we-are box, form card</td></tr><tr><td>field</td><td><code>0.5rem</code></td><td>form fields</td></tr><tr><td>phone</td><td><code>640px</code></td><td>below this: phone layout, tables stack</td></tr><tr><td>md</td><td><code>768px</code></td><td>tablet</td></tr><tr><td>lg</td><td><code>1024px</code></td><td>desktop</td></tr></tbody></table></div>
+<h2 id="principles">Principles</h2>
+<ul><li>Palette only. No charcoal bands (#333, #2d2d2d), no off-palette hex, no red/amber/green.</li><li>Contrast WCAG AA everywhere.</li><li>Tap targets 44px minimum on phones (FAQ rows, chips, breadcrumbs, label links).</li><li>Every page ends with the closing form, then the shared footer.</li><li>Use the system components; never invent a one-off button, label or band.</li></ul>
+<h2 id="bob-s-14-decisions">Bob's 14 decisions</h2>
+<ol><li>Hero is COMPACT: same h1, intro of 2 lines at most (the rest moves directly below), primary Talk it over, optional secondary, ONE proof line, grayscale logo row, all inside the first 390x844 screen. Dark variant for services and healthcare, light for case studies and posts.</li><li>"Who we are" box after the first two paragraphs on blog posts and case studies.</li><li>Closing section = the dark "Tell us what you're trying to do" form on EVERY page; headline and proof vary by topic, fields identical; never two.</li><li>The contact action is called "Talk it over" everywhere, nav included.</li><li>Phone bottom bar shows only past ~50% of the page, hides over the closing form or footer, never on the first screen.</li><li>Labels only for the hero page type and navigation aids; sentence case, normal tracking, no uppercase, no monospace.</li><li>On dark grounds labels and text links use dsTeal; dsBlue stays for buttons and for text/links on white.</li><li>Tables stack into a card per row under 640px; never cut off, no sideways scroll.</li><li>Imagery: be very careful changing current imagery; each section keeps its own style (see imagery).</li><li>Stat blocks: large black numbers on white, hairline dividers, one short line; outcomes only; one style.</li><li>Motion: no scroll fade-ins on text; at most ONE purposeful moment per page; feedback motion for user actions; all off under prefers-reduced-motion.</li><li>Long pages (over 12 desktop screens) get a slim sticky section link bar with 44px links.</li><li>Phone menu: five expanding groups, Talk it over pinned at the bottom, same links.</li><li>Headings in sentence case, but only AFTER the migration, as a separate change.</li></ol>
+<h2 id="imagery-by-section">Imagery by section</h2>
+<p>Be very careful changing current imagery on the main sections. Each section has its OWN style, consistent within the section. Do not replace existing images.</p>
+<div class="tw"><table><thead><tr><th>Section</th><th>Paths</th><th>Style</th><th>Examples</th></tr></thead><tbody><tr><td>Homepage</td><td><code>/</code></td><td>The DS Scientist chalk-line illustration on black. Homepage ONLY, never elsewhere.</td><td><code>images/hero-scientist-framework.webp</code></td></tr><tr><td>Verticals</td><td><code>healthcare/</code>, <code>energy/</code>, <code>logistics/</code>, <code>defense/</code></td><td>Black-and-white bold ink illustration, comic-panel framing, with a slanted title banner (HEALTHCARE, ENERGY, LOGISTICS).</td><td><code>images/hero-healthcare.webp</code>, <code>images/hero-energy.webp</code>, <code>images/hero-logistics.webp</code></td></tr><tr><td>Methodology</td><td><code>method/</code></td><td>Engraved scientific-textbook line diagrams on white, serif labels, a "Fig. N" caption.</td><td><code>images/services/hero-method.webp</code>, <code>images/services/hero-method-discover.webp</code></td></tr><tr><td>Services</td><td><code>services/</code></td><td>Blue-ink blueprint sketches on graph-paper notebooks with drafting tools and a handwritten title.</td><td><code>images/services/hero-blueprint.webp</code>, <code>images/services/hero-full-build.webp</code></td></tr><tr><td>Case studies</td><td><code>case-studies/</code></td><td>Real product UI from the work.</td><td></td></tr><tr><td>Blog</td><td><code>blog/</code></td><td>New heroes follow ds-brand-guide docs/image-generation.md (composition types, muted palette, figures and desk scenes) and must support the post's point. Older posts' images are left as they are.</td><td></td></tr></tbody></table></div>
+<ul><li>Never watermarked or stock-preview images.</li><li>Diagrams reflow or tap-to-enlarge on phones; the Enlarge chip only on content images shown smaller than their file.</li><li>Sizes: hero 1440px WebP under 200KB; thumbnail 640px under 60KB; inline 960px under 100KB.</li></ul>
+<h2 id="motion">Motion</h2>
+<ul><li>No scroll fade-ins on text (fade-up and similar): content is visible at load.</li><li>At most ONE purposeful moment per page that explains something: method steps drawing in sequence, a result counting up once, a before/after.</li><li>Feedback motion for user actions is fine: panel slide, accordion expand, button confirm.</li><li>All motion off under prefers-reduced-motion.</li></ul>
+<h2 id="search-rules-hard">Search rules (hard)</h2>
+<ul><li>URLs, titles, meta descriptions, canonicals, h1 text, heading order, JSON-LD and internal link targets stay unchanged.</li><li>Content may move within the page, never be removed or hidden behind taps.</li><li>Headings go to sentence case only after the migration, as a separate change.</li></ul>
+<h2 id="copy">Copy</h2>
+<ul><li>Plain peer voice, no em dashes.</li><li>Copy ships only after Bob approves it; read marketing/ds_brand_voice.md first.</li></ul>
+<h2 id="components">Components</h2>
+<div class="tw"><table><thead><tr><th>Component</th><th>Used on</th><th>Classes</th></tr></thead><tbody><tr><td><a href="#component-hero-dark">Compact hero, dark</a></td><td>Services, healthcare, problems</td><td><code>ds-hero</code>, <code>ds-hero-dark</code>, <code>ds-hero-in</code>, <code>has-media</code> ...</td></tr><tr><td><a href="#component-hero-light">Compact hero, light</a></td><td>Case studies, blog posts</td><td><code>ds-hero</code>, <code>ds-hero-light</code>, <code>ds-hero-in</code>, <code>has-media</code> ...</td></tr><tr><td><a href="#component-intro">Intro below the hero</a></td><td>Every page with a compact hero</td><td><code>ds-intro</code></td></tr><tr><td><a href="#component-section">Section</a></td><td>Every page</td><td><code>ds-section</code>, <code>ds-section-gray</code>, <code>ds-section-dark</code>, <code>ds-section-in</code> ...</td></tr><tr><td><a href="#component-buttons">Buttons</a></td><td>Everywhere</td><td><code>ds-btn</code>, <code>ds-btn-primary</code>, <code>ds-btn-secondary</code>, <code>ds-btn-text</code> ...</td></tr><tr><td><a href="#component-label">Labels</a></td><td>Hero (page type) and navigation aids only</td><td><code>ds-label</code>, <code>ds-label-nav</code></td></tr><tr><td><a href="#component-who-we-are">Who we are box</a></td><td>Blog posts and case studies, after the first two paragraphs</td><td><code>ds-who</code>, <code>ds-who-line</code>, <code>ds-who-proof</code>, <code>ds-who-actions</code></td></tr><tr><td><a href="#component-stat-row">Stat row</a></td><td>Anywhere results are shown</td><td><code>ds-stats</code>, <code>ds-stat</code>, <code>ds-stat-num</code>, <code>ds-stat-line</code></td></tr><tr><td><a href="#component-table">Table</a></td><td>Every table</td><td><code>ds-table</code>, <code>ds-table-wrap</code></td></tr><tr><td><a href="#component-link-bar">Section link bar</a></td><td>Pages longer than 12 desktop screens only</td><td><code>ds-linkbar</code>, <code>ds-linkbar-in</code></td></tr><tr><td><a href="#component-faq">FAQ</a></td><td>FAQ sections</td><td><code>ds-faq</code>, <code>ds-faq-item</code>, <code>ds-faq-q</code>, <code>ds-faq-a</code></td></tr><tr><td><a href="#component-logo-ribbon">Logo ribbon</a></td><td>Heroes and proof sections</td><td><code>ds-logos</code>, <code>ds-logos-in</code></td></tr><tr><td><a href="#component-card">Card</a></td><td>Link lists, sparingly</td><td><code>ds-card</code>, <code>ds-card-grid</code></td></tr><tr><td><a href="#component-closing-form">Closing form</a></td><td>Every page, exactly once, last before the footer</td><td><code>tk-band</code>, <code>ct</code></td></tr><tr><td><a href="#component-phone-menu">Phone menu (not live yet)</a></td><td>public/includes/nav.html, from the migration release</td><td><code>ds-pm</code>, <code>ds-pm-groups</code>, <code>ds-pm-group</code>, <code>ds-pm-q</code> ...</td></tr></tbody></table></div>
+<h2 id="checks">Checks</h2>
+<p><code>python3 site/tools/check_design_system.py</code> enforces these:</p>
+<div class="tw"><table><thead><tr><th>Rule</th><th>Meaning</th></tr></thead><tbody><tr><td><code>off-palette</code></td><td>hex/rgb or Tailwind colour classes outside tokens.json (classes, inline styles, &lt;style&gt; blocks, site stylesheets with --css)</td></tr><tr><td><code>one-off-button</code></td><td>a button-looking class set that is not ds-btn / ds-btn-* (or a shared form/nav class)</td></tr><tr><td><code>one-off-label</code></td><td>a pill or eyebrow-looking label that is not ds-label</td></tr><tr><td><code>uppercase-label</code></td><td>uppercase + letter-spaced text (labels are sentence case, normal tracking)</td></tr><tr><td><code>mono-label</code></td><td>Roboto Mono on a short label (mono is for code only)</td></tr><tr><td><code>get-started</code></td><td>a link or button labelled "Get started" (the contact action is "Talk it over")</td></tr><tr><td><code>multiple-closing</code></td><td>more than one closing section</td></tr><tr><td><code>missing-closing</code></td><td>no closing Talk it over form (data-talk-section)</td></tr><tr><td><code>table-not-stacking</code></td><td>a &lt;table&gt; without class ds-table</td></tr><tr><td><code>watermark-image</code></td><td>an image whose file name looks like stock or watermarked art (AdobeStock_, iStock, preview, watermark): confirm it is licensed and clean, or replace it</td></tr><tr><td><code>scroll-fade-text</code></td><td>scroll fade-in classes on elements that hold text</td></tr><tr><td><code>placeholder-left</code></td><td>[[TODO: ...]] left by new_page.py</td></tr><tr><td><code>first-screen-button</code></td><td>rendered: no Talk it over button in the first screen at 390x844 or 1440x900</td></tr><tr><td><code>tap-target</code></td><td>rendered: tappable element under 44px tall on a phone (inline text links exempt)</td></tr><tr><td><code>small-text</code></td><td>rendered: body text under 16px on a phone, or anything under 13px</td></tr><tr><td><code>contrast</code></td><td>rendered: WCAG AA contrast (axe-core if node_modules/axe-core is installed, else a built-in check)</td></tr></tbody></table></div>
+<h2 id="component-details">Component details and previews</h2>
+<section class="component" id="component-hero-dark"><h3>Compact hero, dark</h3>
+<p><strong>Used on:</strong> Services, healthcare, problems<br>
+<strong>Partial:</strong> <code>site/templates/design-system/hero-dark.html</code><br>
+<strong>Classes:</strong> <code>ds-hero</code>, <code>ds-hero-dark</code>, <code>ds-hero-in</code>, <code>has-media</code>, <code>ds-hero-copy</code>, <code>ds-hero-h1</code>, <code>ds-hero-intro</code>, <code>ds-hero-actions</code>, <code>ds-hero-proof</code>, <code>ds-hero-media</code></p>
+<h4 id="component-hero-dark-rules">Rules</h4>
+<ul><li>Same h1 wording as today; never change h1 text in a migration.</li><li>Intro at most 2 lines; the rest of today's intro moves to the intro component directly below, unchanged.</li><li>Primary Talk it over button, optional secondary or text button, ONE proof line (a result + client), grayscale logo row.</li><li>Everything above fits in the first 390x844 phone screen. No blank band above the first line.</li><li>Image on the right on desktop (add has-media); on phones it follows the proof.</li></ul>
+<h4 id="component-hero-dark-markup">Markup</h4>
+<pre><code class="language-html">&lt;header class="ds-hero ds-hero-dark"&gt;
+    &lt;div class="ds-hero-in{{media_class}}"&gt;
+        &lt;div class="ds-hero-copy"&gt;
+            &lt;p class="ds-label"&gt;{{label}}&lt;/p&gt;
+            &lt;h1 class="ds-hero-h1"&gt;{{h1}}&lt;/h1&gt;
+            &lt;p class="ds-hero-intro"&gt;{{hero_intro}}&lt;/p&gt;
+            &lt;div class="ds-hero-actions"&gt;
+                &lt;a href="{{root}}start/" class="ds-btn ds-btn-primary" data-cta-location="hero"&gt;Talk it over&lt;/a&gt;
+                {{secondary_action}}
+            &lt;/div&gt;
+            &lt;p class="ds-hero-proof"&gt;{{proof}}&lt;/p&gt;
+            {{logos}}
+        &lt;/div&gt;
+        {{media}}
+    &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+<div class="preview"><iframe src="components/hero-dark/preview.html" title="Compact hero, dark preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/hero-dark/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-hero-light"><h3>Compact hero, light</h3>
+<p><strong>Used on:</strong> Case studies, blog posts<br>
+<strong>Partial:</strong> <code>site/templates/design-system/hero-light.html</code><br>
+<strong>Classes:</strong> <code>ds-hero</code>, <code>ds-hero-light</code>, <code>ds-hero-in</code>, <code>has-media</code>, <code>ds-hero-copy</code>, <code>ds-hero-h1</code>, <code>ds-hero-intro</code>, <code>ds-hero-actions</code>, <code>ds-hero-proof</code>, <code>ds-hero-media</code></p>
+<h4 id="component-hero-light-rules">Rules</h4>
+<ul><li>Same rules as the dark hero.</li></ul>
+<h4 id="component-hero-light-markup">Markup</h4>
+<pre><code class="language-html">&lt;header class="ds-hero ds-hero-light"&gt;
+    &lt;div class="ds-hero-in{{media_class}}"&gt;
+        &lt;div class="ds-hero-copy"&gt;
+            &lt;p class="ds-label"&gt;{{label}}&lt;/p&gt;
+            &lt;h1 class="ds-hero-h1"&gt;{{h1}}&lt;/h1&gt;
+            &lt;p class="ds-hero-intro"&gt;{{hero_intro}}&lt;/p&gt;
+            &lt;div class="ds-hero-actions"&gt;
+                &lt;a href="{{root}}start/" class="ds-btn ds-btn-primary" data-cta-location="hero"&gt;Talk it over&lt;/a&gt;
+                {{secondary_action}}
+            &lt;/div&gt;
+            &lt;p class="ds-hero-proof"&gt;{{proof}}&lt;/p&gt;
+            {{logos}}
+        &lt;/div&gt;
+        {{media}}
+    &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+<div class="preview"><iframe src="components/hero-light/preview.html" title="Compact hero, light preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/hero-light/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-intro"><h3>Intro below the hero</h3>
+<p><strong>Used on:</strong> Every page with a compact hero<br>
+<strong>Partial:</strong> <code>site/templates/design-system/intro.html</code><br>
+<strong>Classes:</strong> <code>ds-intro</code></p>
+<h4 id="component-intro-rules">Rules</h4>
+<ul><li>Holds the part of today's intro that no longer fits in the hero. Content moves, never removed.</li></ul>
+<h4 id="component-intro-markup">Markup</h4>
+<pre><code class="language-html">&lt;section class="ds-intro"&gt;
+    &lt;p&gt;{{intro_rest}}&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<div class="preview"><iframe src="components/intro/preview.html" title="Intro below the hero preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/intro/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-section"><h3>Section</h3>
+<p><strong>Used on:</strong> Every page<br>
+<strong>Partial:</strong> <code>site/templates/design-system/section.html</code><br>
+<strong>Classes:</strong> <code>ds-section</code>, <code>ds-section-gray</code>, <code>ds-section-dark</code>, <code>ds-section-in</code>, <code>ds-h2</code>, <code>ds-h3</code>, <code>ds-prose</code></p>
+<h4 id="component-section-rules">Rules</h4>
+<ul><li>py-20 px-6, max-w-screen-xl.</li><li>Alternate white and dsGray; dark bands are dsBlack.</li><li>Section headings stand alone, no eyebrow label.</li></ul>
+<h4 id="component-section-markup">Markup</h4>
+<pre><code class="language-html">&lt;section id="{{id}}" class="{{tone}}"&gt;
+    &lt;div class="ds-section-in"&gt;
+        &lt;h2 class="ds-h2"&gt;{{heading}}&lt;/h2&gt;
+        &lt;div class="ds-prose"&gt;
+            {{body}}
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+<div class="preview"><iframe src="components/section/preview.html" title="Section preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/section/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-buttons"><h3>Buttons</h3>
+<p><strong>Used on:</strong> Everywhere<br>
+<strong>Partial:</strong> <code>site/templates/design-system/buttons.html</code><br>
+<strong>Classes:</strong> <code>ds-btn</code>, <code>ds-btn-primary</code>, <code>ds-btn-secondary</code>, <code>ds-btn-text</code>, <code>ds-btn-on-dark</code></p>
+<h4 id="component-buttons-rules">Rules</h4>
+<ul><li>Primary: dsBlue, white text, rounded-full, hover dsBlack (white on dark grounds).</li><li>Secondary: outline. Text: underlined link, dsBlue on light, dsTeal on dark.</li><li>The contact action is always "Talk it over" and links to start/. Never "Get started".</li><li>Tap target 44px minimum.</li></ul>
+<h4 id="component-buttons-markup">Markup</h4>
+<pre><code class="language-html">&lt;div class="ds-hero-actions"&gt;
+    &lt;a href="{{root}}start/" class="ds-btn ds-btn-primary"&gt;Talk it over&lt;/a&gt;
+    &lt;a href="{{secondary_href}}" class="ds-btn ds-btn-secondary"&gt;{{secondary_text}}&lt;/a&gt;
+    &lt;a href="{{text_href}}" class="ds-btn-text"&gt;{{text_text}}&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+<div class="preview"><iframe src="components/buttons/preview.html" title="Buttons preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/buttons/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-label"><h3>Labels</h3>
+<p><strong>Used on:</strong> Hero (page type) and navigation aids only<br>
+<strong>Partial:</strong> <code>site/templates/design-system/label.html</code><br>
+<strong>Classes:</strong> <code>ds-label</code>, <code>ds-label-nav</code></p>
+<h4 id="component-label-rules">Rules</h4>
+<ul><li>Only (a) ONE page-type label in the hero ("Case study · Home health", "Service · Blueprint") and (b) navigation aids ("Part 2 of 5").</li><li>Sentence case, normal tracking. Never uppercase, never monospace.</li><li>dsBlue on light grounds, dsTeal on dark.</li></ul>
+<h4 id="component-label-markup">Markup</h4>
+<pre><code class="language-html">&lt;p class="ds-label"&gt;{{label}}&lt;/p&gt;
+&lt;p class="ds-label ds-label-nav"&gt;&lt;a href="{{nav_href}}"&gt;{{nav_text}}&lt;/a&gt;&lt;/p&gt;</code></pre>
+<div class="preview"><iframe src="components/label/preview.html" title="Labels preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/label/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-who-we-are"><h3>Who we are box</h3>
+<p><strong>Used on:</strong> Blog posts and case studies, after the first two paragraphs<br>
+<strong>Partial:</strong> <code>site/templates/design-system/who-we-are.html</code><br>
+<strong>Classes:</strong> <code>ds-who</code>, <code>ds-who-line</code>, <code>ds-who-proof</code>, <code>ds-who-actions</code></p>
+<h4 id="component-who-we-are-rules">Rules</h4>
+<ul><li>Dark rounded box: one sentence on who DS is, matched to the post topic; one proof point; Talk it over + a link to the matching service page.</li></ul>
+<h4 id="component-who-we-are-markup">Markup</h4>
+<pre><code class="language-html">&lt;aside class="ds-who" aria-label="Who we are"&gt;
+    &lt;p class="ds-who-line"&gt;{{who_line}}&lt;/p&gt;
+    &lt;p class="ds-who-proof"&gt;{{who_proof}}&lt;/p&gt;
+    &lt;div class="ds-who-actions"&gt;
+        &lt;a href="{{root}}start/" class="ds-btn ds-btn-primary" data-cta-location="who-we-are"&gt;Talk it over&lt;/a&gt;
+        &lt;a href="{{root}}{{service_href}}" class="ds-btn-text"&gt;{{service_text}}&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/aside&gt;</code></pre>
+<div class="preview"><iframe src="components/who-we-are/preview.html" title="Who we are box preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/who-we-are/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-stat-row"><h3>Stat row</h3>
+<p><strong>Used on:</strong> Anywhere results are shown<br>
+<strong>Partial:</strong> <code>site/templates/design-system/stat-row.html</code><br>
+<strong>Classes:</strong> <code>ds-stats</code>, <code>ds-stat</code>, <code>ds-stat-num</code>, <code>ds-stat-line</code></p>
+<h4 id="component-stat-row-rules">Rules</h4>
+<ul><li>Large black numbers on white, hairline dividers, one short line under each.</li><li>Outcomes only: money, time, accuracy, people served. Effort counts go in body text.</li><li>One style site-wide.</li></ul>
+<h4 id="component-stat-row-markup">Markup</h4>
+<pre><code class="language-html">&lt;ul class="ds-stats"&gt;
+    &lt;li class="ds-stat"&gt;&lt;span class="ds-stat-num"&gt;{{stat1_num}}&lt;/span&gt;&lt;span class="ds-stat-line"&gt;{{stat1_line}}&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="ds-stat"&gt;&lt;span class="ds-stat-num"&gt;{{stat2_num}}&lt;/span&gt;&lt;span class="ds-stat-line"&gt;{{stat2_line}}&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="ds-stat"&gt;&lt;span class="ds-stat-num"&gt;{{stat3_num}}&lt;/span&gt;&lt;span class="ds-stat-line"&gt;{{stat3_line}}&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<div class="preview"><iframe src="components/stat-row/preview.html" title="Stat row preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/stat-row/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-table"><h3>Table</h3>
+<p><strong>Used on:</strong> Every table<br>
+<strong>Partial:</strong> <code>site/templates/design-system/table.html</code><br>
+<strong>Classes:</strong> <code>ds-table</code>, <code>ds-table-wrap</code></p>
+<h4 id="component-table-rules">Rules</h4>
+<ul><li>Under 640px each row becomes a stacked card: row name, then each column heading and value.</li><li>Every &lt;td&gt; carries data-label with its column heading.</li><li>Never cut off, no sideways scroll.</li></ul>
+<h4 id="component-table-markup">Markup</h4>
+<pre><code class="language-html">&lt;table class="ds-table"&gt;
+    &lt;caption&gt;{{caption}}&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th scope="col"&gt;{{col0}}&lt;/th&gt;&lt;th scope="col"&gt;{{col1}}&lt;/th&gt;&lt;th scope="col"&gt;{{col2}}&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;{{row1}}&lt;/th&gt;&lt;td data-label="{{col1}}"&gt;{{r1c1}}&lt;/td&gt;&lt;td data-label="{{col2}}"&gt;{{r1c2}}&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;{{row2}}&lt;/th&gt;&lt;td data-label="{{col1}}"&gt;{{r2c1}}&lt;/td&gt;&lt;td data-label="{{col2}}"&gt;{{r2c2}}&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<div class="preview"><iframe src="components/table/preview.html" title="Table preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/table/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-link-bar"><h3>Section link bar</h3>
+<p><strong>Used on:</strong> Pages longer than 12 desktop screens only<br>
+<strong>Partial:</strong> <code>site/templates/design-system/link-bar.html</code><br>
+<strong>Classes:</strong> <code>ds-linkbar</code>, <code>ds-linkbar-in</code></p>
+<h4 id="component-link-bar-rules">Rules</h4>
+<ul><li>Slim bar under the nav: Overview, Proof, Pricing, FAQ, Talk it over.</li><li>Sticky while reading, links 44px tall, anchors to existing headings.</li></ul>
+<h4 id="component-link-bar-markup">Markup</h4>
+<pre><code class="language-html">&lt;nav class="ds-linkbar" aria-label="On this page"&gt;
+    &lt;div class="ds-linkbar-in"&gt;
+        &lt;a href="#overview"&gt;Overview&lt;/a&gt;
+        &lt;a href="#proof"&gt;Proof&lt;/a&gt;
+        &lt;a href="#pricing"&gt;Pricing&lt;/a&gt;
+        &lt;a href="#faq"&gt;FAQ&lt;/a&gt;
+        &lt;a href="#start"&gt;Talk it over&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+<div class="preview"><iframe src="components/link-bar/preview.html" title="Section link bar preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/link-bar/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-faq"><h3>FAQ</h3>
+<p><strong>Used on:</strong> FAQ sections<br>
+<strong>Partial:</strong> <code>site/templates/design-system/faq.html</code><br>
+<strong>Classes:</strong> <code>ds-faq</code>, <code>ds-faq-item</code>, <code>ds-faq-q</code>, <code>ds-faq-a</code></p>
+<h4 id="component-faq-rules">Rules</h4>
+<ul><li>details/summary rows, 44px minimum, whole row clickable.</li><li>Keep any FAQPage JSON-LD text identical to the visible text.</li></ul>
+<h4 id="component-faq-markup">Markup</h4>
+<pre><code class="language-html">&lt;div class="ds-faq"&gt;
+    &lt;details class="ds-faq-item"&gt;
+        &lt;summary class="ds-faq-q"&gt;{{q1}}&lt;/summary&gt;
+        &lt;div class="ds-faq-a"&gt;&lt;p&gt;{{a1}}&lt;/p&gt;&lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details class="ds-faq-item"&gt;
+        &lt;summary class="ds-faq-q"&gt;{{q2}}&lt;/summary&gt;
+        &lt;div class="ds-faq-a"&gt;&lt;p&gt;{{a2}}&lt;/p&gt;&lt;/div&gt;
+    &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+<div class="preview"><iframe src="components/faq/preview.html" title="FAQ preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/faq/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-logo-ribbon"><h3>Logo ribbon</h3>
+<p><strong>Used on:</strong> Heroes and proof sections<br>
+<strong>Partial:</strong> <code>site/templates/design-system/logo-ribbon.html</code><br>
+<strong>Classes:</strong> <code>ds-logos</code>, <code>ds-logos-in</code></p>
+<h4 id="component-logo-ribbon-rules">Rules</h4>
+<ul><li>Grayscale. NO label above it, ever.</li><li>Wraps evenly on phones.</li><li>Standard set = the homepage logo bar (cross-industry).</li></ul>
+<h4 id="component-logo-ribbon-markup">Markup</h4>
+<pre><code class="language-html">&lt;div class="ds-logos"&gt;
+    &lt;ul class="ds-logos-in"&gt;
+        &lt;li&gt;&lt;img loading="lazy" src="{{root}}images/clients/mckesson.webp" alt="McKesson"&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img loading="lazy" src="{{root}}images/clients/napa.webp" alt="NAPA"&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img loading="lazy" src="{{root}}images/mailchimp.svg" alt="Mailchimp (Intuit)"&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img loading="lazy" src="{{root}}images/clients/office-depot.webp" alt="Office Depot"&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img loading="lazy" src="{{root}}images/clients/hd-supply.webp" alt="HD Supply"&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img loading="lazy" src="{{root}}images/clients/communicare.webp" alt="CommuniCare"&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+<div class="preview"><iframe src="components/logo-ribbon/preview.html" title="Logo ribbon preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/logo-ribbon/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-card"><h3>Card</h3>
+<p><strong>Used on:</strong> Link lists, sparingly<br>
+<strong>Partial:</strong> <code>site/templates/design-system/card.html</code><br>
+<strong>Classes:</strong> <code>ds-card</code>, <code>ds-card-grid</code></p>
+<h4 id="component-card-rules">Rules</h4>
+<ul><li>rounded-xl, border, hover border dsBlue, p-6.</li><li>Use sparingly.</li></ul>
+<h4 id="component-card-markup">Markup</h4>
+<pre><code class="language-html">&lt;a href="{{href}}" class="ds-card"&gt;
+    &lt;h3 class="ds-h3"&gt;{{card_title}}&lt;/h3&gt;
+    &lt;p class="ds-prose"&gt;{{card_text}}&lt;/p&gt;
+&lt;/a&gt;</code></pre>
+<div class="preview"><iframe src="components/card/preview.html" title="Card preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/card/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-closing-form"><h3>Closing form</h3>
+<p><strong>Used on:</strong> Every page, exactly once, last before the footer<br>
+<strong>Partial:</strong> <code>site/templates/design-system/closing-form.html</code><br>
+<strong>Classes:</strong> <code>tk-band</code>, <code>ct</code></p>
+<p>Generated by <code>site/tools/lead_form.py render()</code>.</p>
+<h4 id="component-closing-form-rules">Rules</h4>
+<ul><li>The dark "Tell us what you're trying to do" form (ds-talk).</li><li>Headline and one proof line vary by page group (site/content/talk_groups.json); form fields never change.</li><li>No other closing variants, never two.</li></ul>
+<h4 id="component-closing-form-markup">Markup</h4>
+<pre><code class="language-html">&lt;!-- The closing "Talk it over" section is generated, never hand-copied:
+     site/tools/lead_form.py render(uid=..., source=..., subject=..., path=...)
+     new_page.py and build_style_guide.py replace the line below with that output.
+     One per page, always the last section before the footer. --&gt;
+{{closing_form}}</code></pre>
+<div class="preview"><iframe src="components/closing-form/preview.html" title="Closing form preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/closing-form/preview.html">Open full size</a></div></div></section>
+<section class="component" id="component-phone-menu"><h3>Phone menu (not live yet)</h3>
+<p><strong>Used on:</strong> public/includes/nav.html, from the migration release<br>
+<strong>Partial:</strong> <code>site/templates/design-system/phone-menu.html</code><br>
+<strong>Classes:</strong> <code>ds-pm</code>, <code>ds-pm-groups</code>, <code>ds-pm-group</code>, <code>ds-pm-q</code>, <code>ds-pm-links</code>, <code>ds-pm-h</code>, <code>ds-pm-search</code>, <code>ds-pm-cta</code></p>
+<h4 id="component-phone-menu-rules">Rules</h4>
+<ul><li>Five groups that expand: Problems we solve, Forward deployed engineering, Software development, Healthcare, Company.</li><li>Talk it over pinned at the bottom.</li><li>Same link targets as today's phone menu.</li></ul>
+<h4 id="component-phone-menu-markup">Markup</h4>
+<pre><code class="language-html">&lt;!-- Five-group phone menu (decision 13). NOT LIVE: the migration release replaces the
+     &lt;div id="ds-mobile-nav"&gt; block in public/includes/nav.html with this one, then runs
+     python3 site/tools/render_includes.py. Same link targets as today's phone menu; only the
+     grouping changes. Links are bare-relative like nav.html (render_includes adds the depth). --&gt;
+&lt;div id="ds-mobile-nav" class="ds-mobile-nav ds-pm"&gt;
+    &lt;div class="ds-mobile-header"&gt;
+        &lt;img src="ds-logo-black.svg" alt="Digital Scientists" class="h-10"&gt;
+        &lt;button class="ds-mobile-close" aria-label="Close menu" onclick="document.getElementById('ds-mobile-nav').classList.remove('open');document.body.style.overflow='';"&gt;
+            &lt;svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/&gt;&lt;/svg&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="ds-pm-groups"&gt;
+        &lt;details class="ds-pm-group"&gt;
+            &lt;summary class="ds-pm-q"&gt;Problems we solve&lt;/summary&gt;
+            &lt;div class="ds-pm-links"&gt;
+                &lt;a href="problems/"&gt;Problems We Solve&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details class="ds-pm-group"&gt;
+            &lt;summary class="ds-pm-q"&gt;Forward deployed engineering&lt;/summary&gt;
+            &lt;div class="ds-pm-links"&gt;
+                &lt;a href="services/forward-deployed-ai-engineering/"&gt;Forward Deployed Engineering&lt;/a&gt;
+                &lt;a href="services/build-with-us/"&gt;Build with Us&lt;/a&gt;
+                &lt;p class="ds-pm-h"&gt;Capabilities&lt;/p&gt;
+                &lt;a href="ai-agent-implementation/"&gt;AI agents &amp;amp; automation&lt;/a&gt;
+                &lt;a href="ai-machine-learning/"&gt;AI &amp;amp; machine learning&lt;/a&gt;
+                &lt;a href="api-integration-development/"&gt;Systems integration&lt;/a&gt;
+                &lt;p class="ds-pm-h"&gt;Additional services&lt;/p&gt;
+                &lt;a href="services/technical-advisory/"&gt;Technical advisory&lt;/a&gt;
+                &lt;a href="services/the-lab/"&gt;The Lab&lt;/a&gt;
+                &lt;a href="services/"&gt;All services&lt;/a&gt;
+                &lt;a href="method/"&gt;How we work&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details class="ds-pm-group"&gt;
+            &lt;summary class="ds-pm-q"&gt;Software development&lt;/summary&gt;
+            &lt;div class="ds-pm-links"&gt;
+                &lt;a href="new-product-development/"&gt;Digital Product Engineering&lt;/a&gt;
+                &lt;a href="services/blueprint/"&gt;Blueprint&lt;/a&gt;
+                &lt;a href="minimum-viable-product/"&gt;Minimum Viable Product&lt;/a&gt;
+                &lt;a href="services/full-build/"&gt;Full Build&lt;/a&gt;
+                &lt;p class="ds-pm-h"&gt;Capabilities&lt;/p&gt;
+                &lt;a href="development/"&gt;AI software development&lt;/a&gt;
+                &lt;a href="web-application-development/"&gt;Web applications&lt;/a&gt;
+                &lt;a href="mobile-app-development/"&gt;Mobile applications&lt;/a&gt;
+                &lt;a href="platform-modernization/"&gt;Platform modernization&lt;/a&gt;
+                &lt;a href="cloud-devops-services/"&gt;Cloud &amp;amp; DevOps&lt;/a&gt;
+                &lt;a href="ux-design/"&gt;User research &amp;amp; UX design&lt;/a&gt;
+                &lt;a href="iot-application-development/"&gt;IoT&lt;/a&gt;
+                &lt;p class="ds-pm-h"&gt;Ongoing services&lt;/p&gt;
+                &lt;a href="services/production-support/"&gt;Production support&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details class="ds-pm-group"&gt;
+            &lt;summary class="ds-pm-q"&gt;Healthcare&lt;/summary&gt;
+            &lt;div class="ds-pm-links"&gt;
+                &lt;a href="healthcare/"&gt;Healthcare overview&lt;/a&gt;
+                &lt;a href="healthcare/product-development/"&gt;Build a product&lt;/a&gt;
+                &lt;a href="healthcare/integrations/"&gt;Connect and run systems&lt;/a&gt;
+                &lt;a href="healthcare/ai-development/"&gt;Put AI to work&lt;/a&gt;
+                &lt;a href="healthcare/#who-we-work-with"&gt;Who we serve&lt;/a&gt;
+                &lt;p class="ds-pm-h"&gt;Popular&lt;/p&gt;
+                &lt;a href="healthcare-app-development/"&gt;App development&lt;/a&gt;
+                &lt;a href="healthcare/domains/ehr-integrations/"&gt;EHR integration&lt;/a&gt;
+                &lt;a href="healthcare/ai-agents/back-office-agents/"&gt;AI agents&lt;/a&gt;
+                &lt;a href="healthcare/ways-to-start/"&gt;Ways to start&lt;/a&gt;
+                &lt;a href="healthcare/security-phi/"&gt;Security &amp;amp; PHI&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details class="ds-pm-group"&gt;
+            &lt;summary class="ds-pm-q"&gt;Company&lt;/summary&gt;
+            &lt;div class="ds-pm-links"&gt;
+                &lt;a href="case-studies/"&gt;Our Work&lt;/a&gt;
+                &lt;a href="about/"&gt;About&lt;/a&gt;
+                &lt;a href="blog/"&gt;Insights&lt;/a&gt;
+                &lt;a href="events/"&gt;Events&lt;/a&gt;
+                &lt;a href="tel:4046543855"&gt;404.654.3855&lt;/a&gt;
+                &lt;button type="button" class="ds-pm-search" onclick="window.dsOpenSearch &amp;&amp; window.dsOpenSearch(); document.getElementById('ds-mobile-nav').classList.remove('open'); document.body.style.overflow='';"&gt;Search&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+    &lt;/div&gt;
+    &lt;div class="ds-pm-cta"&gt;
+        &lt;a href="start/" class="ds-btn ds-btn-primary" data-cta="talk-it-over" data-cta-location="mobile-nav"&gt;Talk it over&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<div class="preview"><iframe src="components/phone-menu/preview.html" title="Phone menu (not live yet) preview" loading="lazy"></iframe><div class="bar"><span>Preview, self-contained</span><a href="components/phone-menu/preview.html">Open full size</a></div></div></section>
+<h2 id="files">Files</h2>
+<ul class="files">
+<li><a href="tokens.json">tokens.json</a>: palette, neutrals, themes, type scale, spacing, radius, breakpoints</li>
+<li><a href="ds-components.css">ds-components.css</a>: the component CSS</li>
+<li><a href="README.md">README.md</a>: the brand book as markdown</li>
+<li>To update this page, run <code>python3 tools/sync_site_design_system.py</code> in the brand guide repo and open a PR. Never edit these files by hand.</li>
+</ul>
+</main>
+<script>
+document.querySelectorAll('.preview iframe').forEach(function(f){
+  f.addEventListener('load',function(){
+    try{var h=f.contentDocument.documentElement.scrollHeight;if(h>80){f.style.height=Math.min(h+8,1400)+'px';}}catch(e){}
+  });
+});
+</script>
+</body></html>
