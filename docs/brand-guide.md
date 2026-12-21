@@ -5,7 +5,7 @@
 **Companion Documents:**
 - `web-implementation.md` — HTML templates, Tailwind classes, CSS overrides, JS config (website builds only)
 - `image-generation.md` — LLM prompt construction for blog heroes, LinkedIn graphics, OG images
-- `method-illustration-prompts.md` — Nana Banana prompts for METHOD figure plates
+- `method-illustration-prompts.md` — Nano Banana (Google Gemini) prompts for METHOD figure plates
 
 **Who this is for:** Human designers, agency partners, and Claude. If you are producing any Digital Scientists marketing asset — website page, LinkedIn post, slide deck, email, PDF, business card — this document defines how it should look, read, and feel.
 
@@ -869,7 +869,7 @@ All images: 1440×803px, WebP, pure B&W, under 200KB.
 
 ### 9.7 METHOD Image Processing
 
-- **Generation tool:** Nana Banana (ChatGPT image generation)
+- **Generation tool:** Nano Banana (Google Gemini)
 - **Prompts:** See `method-illustration-prompts.md`
 - **JPEG/WebP quality:** 90+ (not standard 82) — preserves stipple shading and fine linework
 - **Naming:** `hero-method-{phase}.webp` for hero use; `method-{subject}-{variant}.{ext}` for inline use
