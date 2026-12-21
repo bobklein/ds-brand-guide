@@ -1,0 +1,262 @@
+{
+  "_synced": "Generated from digitalscientists.com docs/design-system/export at e394e2152c90ae17c70440f7b3ab9ae89ec31993; do not edit by hand.",
+  "source": "netlify.toml at e394e2152c90ae17c70440f7b3ab9ae89ec31993",
+  "directives": [
+    {
+      "directive": "default-src",
+      "services": [
+        "Our site"
+      ],
+      "sources": [
+        "'self'"
+      ]
+    },
+    {
+      "directive": "script-src",
+      "services": [
+        "Our site",
+        "Inline code",
+        "jsDelivr CDN",
+        "Google Tag Manager",
+        "Google Analytics",
+        "Google Ads",
+        "StatCounter",
+        "Pipedrive",
+        "Workable",
+        "LinkedIn",
+        "YouTube",
+        "Ahrefs",
+        "Google",
+        "PostHog",
+        "OpenAI"
+      ],
+      "sources": [
+        "'self'",
+        "'unsafe-inline'",
+        "cdn.jsdelivr.net",
+        "www.googletagmanager.com",
+        "www.google-analytics.com",
+        "www.googleadservices.com",
+        "googleads.g.doubleclick.net",
+        "www.statcounter.com",
+        "*.pipedrive.com",
+        "*.pipedriveassets.com",
+        "www.workable.com",
+        "snap.licdn.com",
+        "www.youtube.com",
+        "analytics.ahrefs.com",
+        "www.google.com",
+        "www.gstatic.com",
+        "us-assets.i.posthog.com",
+        "bzrcdn.openai.com"
+      ]
+    },
+    {
+      "directive": "style-src",
+      "services": [
+        "Our site",
+        "Inline code",
+        "jsDelivr CDN",
+        "Pipedrive"
+      ],
+      "sources": [
+        "'self'",
+        "'unsafe-inline'",
+        "cdn.jsdelivr.net",
+        "*.pipedriveassets.com"
+      ]
+    },
+    {
+      "directive": "font-src",
+      "services": [
+        "Our site",
+        "Google Fonts",
+        "Data URIs",
+        "Pipedrive"
+      ],
+      "sources": [
+        "'self'",
+        "fonts.gstatic.com",
+        "data:",
+        "*.pipedriveassets.com"
+      ]
+    },
+    {
+      "directive": "img-src",
+      "services": [
+        "Our site",
+        "Data URIs",
+        "Pipedrive",
+        "EventScribe",
+        "CDC",
+        "YouTube",
+        "Google Analytics",
+        "Google Tag Manager",
+        "Google",
+        "Google Ads",
+        "StatCounter",
+        "LinkedIn",
+        "PostHog",
+        "OpenAI",
+        "Bing"
+      ],
+      "sources": [
+        "'self'",
+        "data:",
+        "*.pipedriveassets.com",
+        "www.eventscribe.com",
+        "www.cdc.gov",
+        "i.ytimg.com",
+        "www.google-analytics.com",
+        "www.googletagmanager.com",
+        "www.google.com",
+        "googleads.g.doubleclick.net",
+        "www.googleadservices.com",
+        "analytics.google.com",
+        "www.statcounter.com",
+        "c.statcounter.com",
+        "statcounter.io",
+        "*.ads.linkedin.com",
+        "www.linkedin.com",
+        "us.i.posthog.com",
+        "*.openai.com",
+        "ad.doubleclick.net",
+        "c.bing.com"
+      ]
+    },
+    {
+      "directive": "frame-src",
+      "services": [
+        "Tinyspark",
+        "YouTube",
+        "Vimeo",
+        "SlideShare",
+        "Workable",
+        "Pipedrive",
+        "Google Tag Manager",
+        "Figma",
+        "Google"
+      ],
+      "sources": [
+        "tinyspark.tv",
+        "www.youtube.com",
+        "www.youtube-nocookie.com",
+        "player.vimeo.com",
+        "www.slideshare.net",
+        "www.workable.com",
+        "apply.workable.com",
+        "*.pipedrive.com",
+        "www.googletagmanager.com",
+        "embed.figma.com",
+        "www.figma.com",
+        "www.google.com"
+      ]
+    },
+    {
+      "directive": "media-src",
+      "services": [
+        "Our site",
+        "Our media host (Cloudflare R2)"
+      ],
+      "sources": [
+        "'self'",
+        "media.digitalscientists.com"
+      ]
+    },
+    {
+      "directive": "connect-src",
+      "services": [
+        "Our site",
+        "Formspree",
+        "Pipedrive",
+        "jsDelivr CDN",
+        "Google Analytics",
+        "Google Tag Manager",
+        "Google",
+        "Google Ads",
+        "StatCounter",
+        "LinkedIn",
+        "ip-api (location lookup)",
+        "Ahrefs",
+        "PostHog",
+        "OpenAI"
+      ],
+      "sources": [
+        "'self'",
+        "formspree.io",
+        "*.pipedrive.com",
+        "*.pipedriveassets.com",
+        "cdn.jsdelivr.net",
+        "www.google-analytics.com",
+        "analytics.google.com",
+        "www.googletagmanager.com",
+        "www.google.com",
+        "www.googleadservices.com",
+        "googleads.g.doubleclick.net",
+        "stats.g.doubleclick.net",
+        "ad.doubleclick.net",
+        "www.statcounter.com",
+        "c.statcounter.com",
+        "statcounter.io",
+        "wss://statcounter.io",
+        "snap.licdn.com",
+        "px.ads.linkedin.com",
+        "www.linkedin.com",
+        "pro.ip-api.com",
+        "analytics.ahrefs.com",
+        "us.i.posthog.com",
+        "us-assets.i.posthog.com",
+        "*.openai.com"
+      ]
+    },
+    {
+      "directive": "worker-src",
+      "services": [
+        "Our site",
+        "Blob URLs"
+      ],
+      "sources": [
+        "'self'",
+        "blob:"
+      ]
+    },
+    {
+      "directive": "base-uri",
+      "services": [
+        "Our site"
+      ],
+      "sources": [
+        "'self'"
+      ]
+    },
+    {
+      "directive": "form-action",
+      "services": [
+        "Our site",
+        "Formspree"
+      ],
+      "sources": [
+        "'self'",
+        "formspree.io"
+      ]
+    },
+    {
+      "directive": "frame-ancestors",
+      "services": [
+        "Nobody"
+      ],
+      "sources": [
+        "'none'"
+      ]
+    },
+    {
+      "directive": "object-src",
+      "services": [
+        "Nobody"
+      ],
+      "sources": [
+        "'none'"
+      ]
+    }
+  ]
+}
