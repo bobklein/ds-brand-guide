@@ -9,7 +9,7 @@ Detailed reference documents that extend the [Brand & Site Guide](https://bobkle
 | [web-implementation.md](web-implementation.md) | Website build, deployment, SEO, CSP and forms reference. Component styling now lives in web-design-system/ |
 | [image-generation.md](image-generation.md) | LLM prompt construction for blog heroes, LinkedIn graphics, OG images |
 | [content-strategy.md](content-strategy.md) | Content strategy, editorial calendar, LinkedIn playbook, publishing workflows |
-| [method-illustration-prompts.md](method-illustration-prompts.md) | Nana Banana prompts for METHOD figure plate illustrations |
+| [method-illustration-prompts.md](method-illustration-prompts.md) | Nano Banana (Google Gemini) prompts for METHOD figure plate illustrations |
 
 ## Usage
 

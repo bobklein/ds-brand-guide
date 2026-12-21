@@ -1,6 +1,6 @@
 # DS METHOD Illustration Prompts
 
-> **Tool:** Nana Banana (ChatGPT image generation)
+> **Tool:** Nano Banana (Google Gemini)
 > **Standard:** See `brand-guide.md` §9 for the full aesthetic specification
 > **Generated images:** `public/images/services/hero-method-{phase}.webp`
 
@@ -27,7 +27,7 @@ One prompt per METHOD phase. Each prompt produces a single figure plate in the 1
 
 **Processing:** JPEG quality 90+ / WebP quality 88+ to preserve stipple and fine linework. Standard 82 quality causes stipple dots to blur.
 
-**Contrast escalation tip:** If Nana Banana results skew warm or gray, append to the prompt: "Render as if this is a freshly printed page from a Taschen monograph on technical illustration — gallery-quality reproduction, not an archival scan."
+**Contrast escalation tip:** If Nano Banana results skew warm or gray, append to the prompt: "Render as if this is a freshly printed page from a Taschen monograph on technical illustration, gallery-quality reproduction, not an archival scan."
 
 ---
 

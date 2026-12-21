@@ -19,6 +19,12 @@ With no --site-repo the script uses ~/Documents/github/digitalscientists if it
 exists, else clones github.com/digitalscientists/digitalscientists.com into a
 temp directory (needs read access to that private repo).
 
+It also writes two small extras from the same commit, so they cannot drift:
+csp.json and a "Content Security Policy" section, from the CSP header in the
+site's netlify.toml; and a "Building and checking pages" section, from the
+"Where it lives" and "Workflow" parts of the site's design-system skill
+(.claude/skills/ds-design-system/SKILL.md).
+
 Every file under docs/web-design-system/ is generated. Do not edit them by
 hand: change the source in the site repo, then rerun this script.
 Standard library only.
@@ -36,6 +42,8 @@ import tarfile
 import tempfile
 
 EXPORT_PATH = "docs/design-system/export"
+SKILL_PATH = ".claude/skills/ds-design-system/SKILL.md"
+NETLIFY_PATH = "netlify.toml"
 OUT_DIR = os.path.join("docs", "web-design-system")
 DEFAULT_LOCAL = os.path.expanduser("~/Documents/github/digitalscientists")
 DEFAULT_URL = "https://github.com/digitalscientists/digitalscientists.com.git"
@@ -81,6 +89,102 @@ def extract_export(repo, sha, dest):
                 os.makedirs(os.path.dirname(target), exist_ok=True)
                 with open(target, "wb") as fh:
                     fh.write(tar.extractfile(member).read())
+
+
+def show(repo, sha, path):
+    """A file's text at a commit, or None if it is not there."""
+    try:
+        return git(repo, "show", "%s:%s" % (sha, path))
+    except subprocess.CalledProcessError:
+        return None
+
+
+# ---------------------------------------------------------------- extras
+
+# Readable names for the domains in the CSP. A domain not listed shows as itself.
+CSP_SERVICES = [
+    ("'self'", "Our site"), ("'unsafe-inline'", "Inline code"), ("data:", "Data URIs"),
+    ("blob:", "Blob URLs"), ("'none'", "Nobody"),
+    ("formspree.io", "Formspree"), ("pipedrive", "Pipedrive"), ("jsdelivr", "jsDelivr CDN"),
+    ("googletagmanager", "Google Tag Manager"), ("google-analytics", "Google Analytics"),
+    ("analytics.google", "Google Analytics"), ("googleadservices", "Google Ads"),
+    ("doubleclick", "Google Ads"), ("fonts.gstatic", "Google Fonts"), ("gstatic", "Google"),
+    ("www.google.com", "Google"), ("statcounter", "StatCounter"), ("workable", "Workable"),
+    ("licdn", "LinkedIn"), ("linkedin", "LinkedIn"), ("youtube", "YouTube"),
+    ("ytimg", "YouTube"), ("ahrefs", "Ahrefs"), ("posthog", "PostHog"), ("openai", "OpenAI"),
+    ("bing.com", "Bing"), ("tinyspark", "Tinyspark"), ("figma", "Figma"), ("vimeo", "Vimeo"),
+    ("slideshare", "SlideShare"), ("eventscribe", "EventScribe"), ("cdc.gov", "CDC"),
+    ("ip-api", "ip-api (location lookup)"), ("media.digitalscientists.com", "Our media host (Cloudflare R2)"),
+]
+
+
+def csp_from_netlify(text):
+    """The CSP header in netlify.toml as {directive: [sources]}, in header order."""
+    if not text:
+        return None
+    m = re.search(r'Content-Security-Policy\s*=\s*"([^"]*)"', text)
+    if not m:
+        return None
+    out = {}
+    for part in m.group(1).split(";"):
+        bits = part.split()
+        if bits:
+            out[bits[0]] = bits[1:]
+    return out
+
+
+def service_names(sources):
+    names = []
+    for src in sources:
+        name = next((n for key, n in CSP_SERVICES if key in src), src)
+        if name not in names:
+            names.append(name)
+    return names
+
+
+def skill_sections(text, wanted=("Where it lives", "Workflow")):
+    """The named "## " sections of the site's design-system skill, as markdown."""
+    if not text:
+        return None
+    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    parts = re.split(r"(?m)^## ", text)
+    keep = [p for p in parts[1:] if p.split("\n", 1)[0].strip() in wanted]
+    return "\n".join("### " + p.rstrip() + "\n" for p in keep) if keep else None
+
+
+def write_extras(out_dir, csp, workflow, sha):
+    if csp is not None:
+        import json
+        data = {"source": "%s at %s" % (NETLIFY_PATH, sha),
+                "directives": [{"directive": d, "services": service_names(s), "sources": s}
+                               for d, s in csp.items()]}
+        with open(os.path.join(out_dir, "csp.json"), "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2)
+            fh.write("\n")
+    if workflow is not None:
+        with open(os.path.join(out_dir, "site-workflow.md"), "w", encoding="utf-8") as fh:
+            fh.write("# Building and checking pages\n\nFrom %s.\n\n%s" % (SKILL_PATH, workflow))
+
+
+def extras_html(csp, workflow):
+    parts = []
+    if workflow is not None:
+        parts.append('<h2 id="building-pages">Building and checking pages</h2>\n'
+                     '<p>From the site repo&rsquo;s design-system skill (<code>%s</code>).</p>\n%s'
+                     % (SKILL_PATH, md_to_html(workflow, id_prefix="building-")))
+    if csp is not None:
+        rows = "".join(
+            "<tr><td><code>%s</code></td><td>%s</td><td>%s</td></tr>"
+            % (html.escape(d), html.escape(", ".join(service_names(s))),
+               " ".join("<code>%s</code>" % html.escape(x) for x in s))
+            for d, s in csp.items())
+        parts.append('<h2 id="csp">Content Security Policy: allowed services</h2>\n'
+                     '<p>From the <code>Content-Security-Policy</code> header in the site&rsquo;s '
+                     '<code>netlify.toml</code>. A service that is not listed here is blocked by the browser. '
+                     'Machine-readable copy: <a href="csp.json">csp.json</a>.</p>\n'
+                     '<div class="tw"><table><thead><tr><th>Directive</th><th>Services</th><th>Sources</th>'
+                     '</tr></thead><tbody>%s</tbody></table></div>' % rows)
+    return "\n".join(parts)
 
 
 # ---------------------------------------------------------------- headers
@@ -267,7 +371,7 @@ document.querySelectorAll('.preview iframe').forEach(function(f){
 """
 
 
-def build_page(out_dir, sha, short):
+def build_page(out_dir, sha, short, extras=""):
     with open(os.path.join(out_dir, "README.md"), encoding="utf-8") as fh:
         book = fh.read()
     comp_root = os.path.join(out_dir, "components")
@@ -323,24 +427,27 @@ def build_page(out_dir, sha, short):
 <p class="stamp">%(stamp)s Site commit <code>%(short)s</code>.</p>
 </div></header>
 <nav class="toc" aria-label="On this page"><div class="in">
-<a href="#palette">Palette</a><a href="#type">Type</a><a href="#spacing-radius-breakpoints">Spacing</a><a href="#bob-s-14-decisions">14 decisions</a><a href="#imagery-by-section">Imagery</a><a href="#motion">Motion</a><a href="#search-rules-hard">Search rules</a><a href="#components">Components</a><a href="#files">Files</a>
+<a href="#palette">Palette</a><a href="#type">Type</a><a href="#spacing-radius-breakpoints">Spacing</a><a href="#bob-s-14-decisions">14 decisions</a><a href="#imagery-by-section">Imagery</a><a href="#motion">Motion</a><a href="#search-rules-hard">Search rules</a><a href="#components">Components</a><a href="#building-pages">Workflow</a><a href="#csp">CSP</a><a href="#files">Files</a>
 </div></nav>
 <main>
 %(book)s
 <h2 id="component-details">Component details and previews</h2>
 %(comps)s
+%(extras)s
 <h2 id="files">Files</h2>
 <ul class="files">
 <li><a href="tokens.json">tokens.json</a>: palette, neutrals, themes, type scale, spacing, radius, breakpoints</li>
 <li><a href="ds-components.css">ds-components.css</a>: the component CSS</li>
 <li><a href="README.md">README.md</a>: the brand book as markdown</li>
+<li><a href="csp.json">csp.json</a>: the CSP allowed services, from the site&rsquo;s netlify.toml</li>
+<li><a href="site-workflow.md">site-workflow.md</a>: where the design system lives and how pages are built and checked</li>
 <li>To update this page, run <code>python3 tools/sync_site_design_system.py</code> in the brand guide repo and open a PR. Never edit these files by hand.</li>
 </ul>
 </main>
 <script>%(js)s</script>
 </body></html>
 """ % {"stamp": html.escape(text), "short": short, "css": PAGE_CSS, "book": book_html,
-       "comps": "\n".join(comp_html), "js": AUTOSIZE_JS}
+       "comps": "\n".join(comp_html), "extras": extras, "js": AUTOSIZE_JS}
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
 
@@ -370,10 +477,13 @@ def main():
         if os.path.exists(out):
             shutil.rmtree(out)
         shutil.copytree(export, out)
+        csp = csp_from_netlify(show(repo, sha, NETLIFY_PATH))
+        workflow = skill_sections(show(repo, sha, SKILL_PATH))
+        write_extras(out, csp, workflow, sha)
         for d, _, files in os.walk(out):
             for f in files:
                 stamp(os.path.join(d, f), sha)
-        build_page(out, sha, short)
+        build_page(out, sha, short, extras_html(csp, workflow))
 
     count = sum(len(f) for _, _, f in os.walk(out))
     print("Synced %s (%d files) from site commit %s" % (OUT_DIR, count, sha))
