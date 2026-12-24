@@ -1,6 +1,6 @@
 # Building and checking pages
 
-> Generated from digitalscientists.com docs/design-system/export at 7a570a27e95f6b899907ee7df30d9f449d8bae7c; do not edit by hand.
+> Generated from digitalscientists.com docs/design-system/export at 93c35cb1040274d6702f4f43f92b59411c85a176; do not edit by hand.
 
 From .claude/skills/ds-design-system/SKILL.md.
 
